@@ -1,19 +1,23 @@
-import { t, esc, loadData, topbar, footer, FLAG, secName, countryName, posterSize } from "./common.js";
+import { t, esc, loadData, frame, FLAG, secName, countryName, posterSize } from "./common.js";
+import { icon } from "./icons.js";
 import PhotoSwipeLightbox from "../vendor/photoswipe-lightbox.esm.min.js";
 
-const iso = new URLSearchParams(location.search).get("c") === "JP" ? "JP" : "TH";
-topbar(iso); footer();
-document.title = `${countryName(iso)} · TJ-SIF 2026`;
+const qp = new URLSearchParams(location.search), cp = qp.get("c");
+const iso = cp === "JP" ? "JP" : cp === "ALL" ? "ALL" : "TH";
+const cName = iso === "ALL" ? `${t.thailand} + ${t.japan}` : countryName(iso);
+document.title = `${cName} · TJ-SIF 2026`;
+frame(iso === "ALL" ? "" : iso, { crumb: cName });
+document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = t[el.dataset.t]));
+document.querySelector(".sico").innerHTML = icon("search", 20);
 
 const data = await loadData();
-const all = data.projects.filter((p) => p.country === iso);
+const all = data.projects.filter((p) => iso === "ALL" || p.country === iso);
 const SEC = Object.fromEntries(data.sections.map((s) => [s.id, s]));
 
-document.querySelector(".country-hero h1").innerHTML = `${FLAG[iso]}<span>${esc(countryName(iso))}</span>`;
-document.querySelector(".country-hero p").textContent = t.countryLede(all.length);
+document.querySelector(".banner h1").innerHTML = `${iso === "ALL" ? FLAG.TH + FLAG.JP : FLAG[iso]}<span>${esc(cName)}</span>`;
+document.querySelector(".banner p").textContent = t.countryLede(all.length);
 const input = document.querySelector(".search input");
 input.placeholder = t.search;
-document.querySelector(".search .sr-only").textContent = t.search;
 
 // filters: topic chips + school select
 const active = new Set(data.sections.map((s) => s.id));
@@ -22,7 +26,7 @@ const row = document.querySelector(".filter-row");
 row.setAttribute("aria-label", t.allTopics);
 row.innerHTML = data.sections.filter((s) => all.some((p) => p.section === s.id)).map((s) =>
   `<button class="chip" type="button" aria-pressed="true" data-sec="${s.id}"><span class="orb" style="--c:${s.color}"></span>${esc(secName(s))}</button>`).join("") +
-  `<select aria-label="${esc(t.school)}"><option value="">${esc(t.allSchools)}</option>${schools.map((s) => `<option>${esc(s)}</option>`).join("")}</select>`;
+  `<select class="field" aria-label="${esc(t.school)}"><option value="">${esc(t.allSchools)}</option>${schools.map((s) => `<option>${esc(s)}</option>`).join("")}</select>`;
 const select = row.querySelector("select");
 
 const norm = (s) => s.toLowerCase().normalize("NFKD");
@@ -34,7 +38,7 @@ function card(p) {
     ? `<button class="poster-btn" type="button" data-pswp="${p.code}" aria-label="${esc(t.tapZoom)}: ${esc(p.title)}"><img loading="lazy" src="${p.poster.images[0].thumb}" alt="" width="600" height="${Math.round(600 * p.poster.images[0].h / p.poster.images[0].w)}"></button>`
     : `<a class="noposter" style="--c:${sec.color}" href="project.html?id=${p.code}" tabindex="-1" aria-hidden="true">${esc(p.title)}</a>`;
   return `<article class="card">${top}<div class="body">
-    <span class="code"><span class="orb" style="--c:${sec.color}"></span>${esc(p.code)}</span>
+    <span class="code"><span class="orb" style="--c:${sec.color}"></span>${esc(p.code)}${iso === "ALL" ? FLAG[p.country] : ""}</span>
     <a class="t" href="project.html?id=${p.code}" style="color:inherit;text-decoration:none">${esc(p.title)}</a>
     <a class="more" href="project.html?id=${p.code}">${esc(t.viewDetails)}</a></div></article>`;
 }
@@ -46,15 +50,14 @@ function render() {
   document.querySelector(".result-note").textContent = t.showing(shown.length, all.length);
   const g = document.getElementById("gallery");
   if (!shown.length) {
-    g.innerHTML = `<div class="empty glass"><p>${esc(t.noMatch)}</p><button class="btn small white" type="button" id="reset">${esc(t.clear)}</button></div>`;
+    g.innerHTML = `<div class="empty pane"><p>${esc(t.noMatch)}</p><button class="btn small white" type="button" id="reset">${esc(t.clear)}</button></div>`;
     g.querySelector("#reset").onclick = () => { input.value = ""; select.value = ""; data.sections.forEach((s) => active.add(s.id)); row.querySelectorAll("[data-sec]").forEach((b) => b.setAttribute("aria-pressed", "true")); render(); };
     return;
   }
   g.innerHTML = data.sections.map((s) => {
     const ps = shown.filter((p) => p.section === s.id); if (!ps.length) return "";
-    return `<section class="cat" aria-labelledby="h-${s.id}"><div class="cat-head"><span class="orb" style="--c:${s.color}"></span>
-      <h2 id="h-${s.id}">${esc(secName(s))}</h2><span class="n">${ps.length}</span></div>
-      <div class="grid">${ps.map(card).join("")}</div></section>`;
+    return `<section class="pane cat" aria-labelledby="h-${s.id}" style="--c:${s.color}"><h2 class="pane-title" id="h-${s.id}"><span class="orb"></span>${esc(secName(s))}<span class="sub">${ps.length}</span></h2>
+      <div class="pane-body"><div class="grid">${ps.map(card).join("")}</div></div></section>`;
   }).join("");
 }
 input.addEventListener("input", render);
@@ -66,6 +69,7 @@ row.addEventListener("click", (e) => {
   row.querySelectorAll("[data-sec]").forEach((x) => x.setAttribute("aria-pressed", active.has(x.dataset.sec)));
   render();
 });
+if (qp.get("q")) { input.value = qp.get("q").slice(0, 100); const gq = document.getElementById("gq"); if (gq) gq.value = input.value; }
 render();
 
 // full-screen poster viewer with pinch-zoom; swipes through the posters currently shown

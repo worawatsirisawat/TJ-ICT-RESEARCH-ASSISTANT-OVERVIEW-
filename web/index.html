@@ -5,75 +5,53 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TJ-SIF 2026 Research Map</title>
 <meta name="description" content="Explore 128 student ICT projects from the Thailand–Japan Student ICT Fair 2026: map, posters, abstracts and full papers.">
-<meta name="theme-color" content="#1d8ff0">
+<meta name="theme-color" content="#1aa3ec">
 <link rel="icon" href="assets/img/tj_logo.png">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="preload" as="image" href="assets/img/bg/hero-tree-hill-1280.webp">
+<link rel="stylesheet" href="assets/css/aero.css">
 </head>
 <body>
-<header data-topbar></header>
-
-<section class="hero" aria-labelledby="hero-title">
-  <span class="cloud" style="width:520px;height:180px;left:-120px;top:120px"></span>
-  <span class="cloud" style="width:380px;height:140px;right:8%;top:70px;opacity:.75"></span>
-  <span class="cloud" style="width:300px;height:110px;left:42%;top:330px;opacity:.55"></span>
-  <div class="floaters" aria-hidden="true"></div>
-  <div class="stickers" aria-hidden="true"></div>
-  <div class="wrap hero-grid">
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="photo" data-parallax="-0.12"></div>
+    <div class="sunflare" aria-hidden="true"></div>
+    <div class="hbubbles" aria-hidden="true"></div>
     <div class="hero-copy">
       <h1 id="hero-title" data-t="heroTitle"></h1>
+      <p class="tag" data-t="heroTag"></p>
       <p class="lede" data-t="heroLede"></p>
-      <ul class="when"><li data-t="dates"></li><li data-t="venue"></li></ul>
+      <ul class="when"><li data-ico="sun"><span data-t="dates"></span></li><li data-ico="globe"><span data-t="venue"></span></li></ul>
       <div class="ctas">
-        <a class="btn" href="country.html?c=TH"><span data-flag="TH"></span><span data-t="exploreTH"></span></a>
-        <a class="btn green" href="country.html?c=JP"><span data-flag="JP"></span><span data-t="exploreJP"></span></a>
+        <a class="btn" href="#map" data-ico="map"><span data-t="startMap"></span></a>
+        <a class="btn green" href="chat.html" data-ico="chat"><span data-t="askOpen"></span></a>
       </div>
     </div>
-    <div class="stage">
-      <div class="stage3d"></div>
-      <div class="bubble-frame fallback" hidden>
-        <div class="pic"><img src="assets/img/mascot.webp" alt="TJ-SIF 2026 mascot, a robot elephant" width="640" height="640"></div>
-        <div class="logo-badge"><img src="assets/img/tj_logo.png" alt=""></div>
-      </div>
-      <div class="aero-window stat-window" role="group" aria-labelledby="sw-title">
-        <div class="titlebar"><span class="tb-icon"><img src="assets/img/tj_logo.png" alt=""></span><span id="sw-title">TJ-SIF 2026</span>
-          <span class="tb-btns" aria-hidden="true"><i></i><i></i><i class="x"></i></span></div>
-        <dl class="stats"></dl>
-      </div>
-      <p class="drag-hint" data-t="dragHint"></p>
-    </div>
-  </div>
-  <svg class="hill" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true">
-    <defs>
-      <linearGradient id="hillG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b6ef6f"/><stop offset=".45" stop-color="#5fc94a"/><stop offset="1" stop-color="#2e9e3a"/></linearGradient>
-      <linearGradient id="hillGloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-      <linearGradient id="bladeG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2e9e3a"/><stop offset="1" stop-color="#b6ef6f"/></linearGradient>
-    </defs>
-    <g class="blades"></g>
-    <path class="hill-line" d="M0 100 C 240 40, 480 40, 720 82 S 1200 126, 1440 66 L1440 170 L0 170 Z" fill="url(#hillG)"/>
-    <path d="M0 104 C 240 46, 480 46, 720 88 S 1200 130, 1440 70 L1440 90 C 1200 148, 960 122, 720 106 S 240 66, 0 122 Z" fill="url(#hillGloss)" opacity=".7"/>
-    <path d="M0 170 L0 142 C 360 122, 1080 162, 1440 134 L1440 170 Z" fill="#f3fcff"/>
-  </svg>
-</section>
+    <dl class="stats"></dl>
+  </section>
 
-<section class="map-zone" id="map" aria-labelledby="map-title">
-  <div class="wrap">
-    <div class="section-head">
-      <div><h2 id="map-title" data-t="mapTitle"></h2><p data-t="mapNote"></p></div>
-    </div>
-    <div class="aero-window map-window">
-      <div class="titlebar"><span class="tb-icon"><img src="assets/img/tj_logo.png" alt=""></span><span>Thailand ⇄ Japan</span>
-        <span class="tb-btns" aria-hidden="true"><i></i><i></i><i class="x"></i></span></div>
-      <div class="map-body">
-        <div class="map-holder"></div>
-        <div class="map-links"></div>
-      </div>
-    </div>
-    <ul class="legend" aria-label="Topics"></ul>
+  <div class="cards3">
+    <section class="pane pop" aria-labelledby="feat-title"><h2 class="pane-title" id="feat-title" data-ico="star"><span data-t="featured"></span></h2>
+      <div class="pane-body feat"></div></section>
+    <section class="pane pop" aria-labelledby="top-title"><h2 class="pane-title" id="top-title" data-ico="rss"><span data-t="topics"></span></h2>
+      <div class="pane-body"><ul class="topics"></ul><p class="map-note" style="margin:8px 0 0;font-size:12.5px" data-t="topicsNote"></p></div></section>
+    <section class="pane pop askcard" aria-labelledby="ask-title"><h2 class="pane-title" id="ask-title" data-ico="chat"><span>AIDA</span></h2>
+      <div class="pic"><img src="assets/img/mascot.webp" alt="" width="64" height="64"></div>
+      <div class="pane-body"><p data-t="askLede"></p><div class="qs"></div>
+        <a class="btn green small" href="chat.html" data-ico="chat"><span data-t="askOpen"></span></a></div></section>
   </div>
-</section>
 
-<div class="peek glass" role="dialog" aria-modal="false" aria-labelledby="peek-title" hidden></div>
-<footer class="foot" data-footer></footer>
+  <section class="pane mapwin" id="map" aria-labelledby="map-title">
+    <h2 class="pane-title aqua" id="map-title" data-ico="map"><span data-t="mapTitle"></span><span class="sub" style="color:#e9fbff">Thailand ⇄ Japan</span></h2>
+    <div class="pane-body">
+      <p class="map-note" data-t="mapNote"></p>
+      <div class="map-holder"><span class="spinner" aria-hidden="true"></span></div>
+      <ul class="legend" aria-label="Topics"></ul>
+      <div class="map-links"></div>
+    </div>
+  </section>
+</main>
+
+<div class="peek" role="dialog" aria-modal="false" aria-labelledby="peek-title" hidden></div>
 
 <script src="assets/vendor/d3-array.min.js"></script>
 <script src="assets/vendor/d3-geo.min.js"></script>

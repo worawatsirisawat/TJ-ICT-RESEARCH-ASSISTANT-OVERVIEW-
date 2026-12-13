@@ -1,6 +1,17 @@
-// Shared helpers: data, language, top bar, flags.
+// Shared helpers: data, language, browser frame, flags.
+import { icon, mountIconDefs } from "./icons.js";
+import * as sound from "./sound.js";
+import { mountAmbient } from "./ambient.js";
 export const T = {
   en: {
+    home: "Home", statusDone: "Done", statusCount: (p, q) => `${p} projects, ${q} posters`, internet: "Internet",
+    gsearch: "Search all 128 projects", searchBtn: "Search", back: "Back", forward: "Forward",
+    sound: "Sound", nowPlaying: "Now playing", ambName: "Nature ambience", ambSub: "Water, breeze and birds", ambOn: "Nature sounds", uiOn: "Click sounds",
+    vol: "Volume", playAmb: "Play nature sounds", pauseAmb: "Pause nature sounds", soundNote: "Made live in your browser. Off until you turn it on.",
+    countTitle: "Fair countdown", countDays: (n) => (n === 1 ? "day to go" : "days to go"), countNow: "The fair is on now", countAfter: "Thank you for visiting TJ-SIF 2026",
+    quick: "Quick links", featured: "Featured project", topics: "Topics", topicsNote: "Tap a topic to show only it on the map",
+    askLede: "Not sure where to start? Ask AIDA in English, Thai or Japanese.", askOpen: "Open AIDA",
+    heroTag: "128 projects, two countries, one map.", startMap: "Explore the map", credits: "Photos from Pixabay (Pixabay Content License).",
     aidaTitle: "Ask AIDA", aidaLede: "AIDA is the fair's research assistant. Ask about any of the 128 projects and it answers from their abstracts, with links to each project.",
     aidaHello: "Hi! I'm AIDA. Ask me about the projects at TJ-SIF 2026, for example a topic, a school or a project code.",
     aidaTry: "Try asking", aidaStarters: ["Which projects use AI for health?", "Show me projects about agriculture", "Compare the seizure detection projects"],
@@ -28,6 +39,14 @@ export const T = {
     notFound: "This project code was not found.", dragHint: "Drag the island to turn it", statProjects: "Projects", statPosters: "Posters", statPapers: "Full papers", footer: "Data from the TJ-SIF 2026 Abstract Book and full papers.",
   },
   th: {
+    home: "หน้าแรก", statusDone: "เสร็จสิ้น", statusCount: (p, q) => `${p} โครงงาน โปสเตอร์ ${q} เรื่อง`, internet: "อินเทอร์เน็ต",
+    gsearch: "ค้นหาจากทั้ง 128 โครงงาน", searchBtn: "ค้นหา", back: "ย้อนกลับ", forward: "ไปข้างหน้า",
+    sound: "เสียง", nowPlaying: "กำลังเล่น", ambName: "เสียงธรรมชาติ", ambSub: "สายน้ำ สายลม และนกร้อง", ambOn: "เสียงธรรมชาติ", uiOn: "เสียงคลิก",
+    vol: "ระดับเสียง", playAmb: "เล่นเสียงธรรมชาติ", pauseAmb: "หยุดเสียงธรรมชาติ", soundNote: "สร้างเสียงสดในเบราว์เซอร์ ปิดไว้จนกว่าจะกดเปิด",
+    countTitle: "นับถอยหลังวันงาน", countDays: () => "วันก่อนเริ่มงาน", countNow: "งานกำลังจัดอยู่ตอนนี้", countAfter: "ขอบคุณที่มาร่วมงาน TJ-SIF 2026",
+    quick: "ลิงก์ด่วน", featured: "โครงงานแนะนำ", topics: "หมวดโครงงาน", topicsNote: "แตะหมวดเพื่อแสดงเฉพาะหมวดนั้นบนแผนที่",
+    askLede: "ไม่รู้จะเริ่มตรงไหน? ถาม AIDA ได้ทั้งภาษาไทย อังกฤษ และญี่ปุ่น", askOpen: "เปิด AIDA",
+    heroTag: "128 โครงงาน สองประเทศ บนแผนที่เดียว", startMap: "สำรวจแผนที่", credits: "ภาพถ่ายจาก Pixabay (Pixabay Content License)",
     aidaTitle: "ถาม AIDA", aidaLede: "AIDA คือผู้ช่วยวิจัยของงาน ถามเรื่องโครงงานไหนก็ได้จาก 128 เรื่อง AIDA จะตอบจาก abstract และลิงก์ไปที่หน้าโครงงานให้",
     aidaHello: "สวัสดี! เราคือ AIDA ถามเรื่องโครงงานในงาน TJ-SIF 2026 ได้เลย เช่น หัวข้อที่สนใจ ชื่อโรงเรียน หรือรหัสโครงงาน",
     aidaTry: "ลองถามแบบนี้", aidaStarters: ["มีโครงงานไหนใช้ AI ด้านสุขภาพบ้าง", "โครงงานเกี่ยวกับการเกษตรมีอะไรบ้าง", "เปรียบเทียบโครงงานตรวจจับอาการลมชัก"],
@@ -55,6 +74,14 @@ export const T = {
     notFound: "ไม่พบรหัสโครงงานนี้", dragHint: "ลากเกาะเพื่อหมุนดู", statProjects: "โครงงาน", statPosters: "โปสเตอร์", statPapers: "Full paper", footer: "ข้อมูลจากเล่ม Abstract และ Full paper ของงาน TJ-SIF 2026",
   },
   ja: {
+    home: "ホーム", statusDone: "完了", statusCount: (p, q) => `研究${p}件、ポスター${q}件`, internet: "インターネット",
+    gsearch: "128件の研究をすべて検索", searchBtn: "検索", back: "戻る", forward: "進む",
+    sound: "サウンド", nowPlaying: "再生中", ambName: "自然の音", ambSub: "水、そよ風、鳥のさえずり", ambOn: "自然の音", uiOn: "クリック音",
+    vol: "音量", playAmb: "自然の音を再生", pauseAmb: "自然の音を停止", soundNote: "ブラウザ内でその場で生成。オンにするまで鳴りません。",
+    countTitle: "開催までのカウントダウン", countDays: () => "日後に開幕", countNow: "ただいま開催中", countAfter: "TJ-SIF 2026へのご来場ありがとうございました",
+    quick: "クイックリンク", featured: "注目の研究", topics: "分野", topicsNote: "分野をタップするとマップにその分野だけ表示",
+    askLede: "どこから見ればいいか迷ったら、AIDAに日本語・英語・タイ語で質問できます。", askOpen: "AIDAを開く",
+    heroTag: "128の研究、ふたつの国、ひとつのマップ。", startMap: "マップを見る", credits: "写真：Pixabay（Pixabay Content License）",
     aidaTitle: "AIDAに質問", aidaLede: "AIDAはこのフェアの研究アシスタントです。128件のプロジェクトについて質問すると、アブストラクトをもとに答え、各プロジェクトへのリンクを示します。",
     aidaHello: "こんにちは、AIDAです。TJ-SIF 2026のプロジェクトについて、テーマや学校名、プロジェクトコードなどで質問してください。",
     aidaTry: "質問の例", aidaStarters: ["AIを健康に使っているプロジェクトは？", "農業に関するプロジェクトを教えて", "てんかん発作検知のプロジェクトを比べて"],
@@ -148,3 +175,90 @@ export function footer() {
 export function posterSize(img) { // size of the full WebP, for the zoom viewer
   const fw = Math.min(2400, img.w); return { w: fw, h: Math.round(img.h * fw / img.w) };
 }
+
+// ---------- Frutiger Aero browser frame ----------
+// Wraps the page's <main> in a Vista-style browser window with toolbar, tabs, gadgets and status bar.
+export function frame(current, { bg = "water", crumb = "" } = {}) {
+  mountIconDefs();
+  const main = document.querySelector("main");
+  const desk = document.createElement("div"); desk.className = "desk";
+  const crumbs = crumb ? ` <span aria-hidden="true">›</span> <b>${esc(crumb)}</b>` : "";
+  const tab = (id, href, label, ic) => `<a class="tab t-${id}" href="${href}" ${current === id ? 'aria-current="page"' : ""}>${ic}<span class="tl">${esc(label)}</span></a>`;
+  desk.innerHTML = `<a class="skip" href="#main">Skip to content</a>
+  <div class="browser">
+    <div class="titlebar"><img src="assets/img/tj_logo.png" alt=""><span class="ttl">${esc(document.title)}</span>
+      <span class="winbtns" aria-hidden="true"><i><svg viewBox="0 0 10 10"><path d="M2 7h6" stroke="#23475f" stroke-width="2"/></svg></i><i><svg viewBox="0 0 10 10"><rect x="2" y="2" width="6" height="6" fill="none" stroke="#23475f" stroke-width="1.6"/></svg></i><i class="x"><svg viewBox="0 0 10 10"><path d="M2 2l6 6M8 2 2 8" stroke="#fff" stroke-width="2"/></svg></i></span></div>
+    <div class="toolbar">
+      <button class="roundbtn" type="button" data-nav="back" aria-label="${esc(t.back)}" data-tip="${esc(t.back)}">${icon("back")}</button>
+      <button class="roundbtn sm" type="button" data-nav="fwd" aria-label="${esc(t.forward)}" data-tip="${esc(t.forward)}">${icon("fwd")}</button>
+      <a class="roundbtn sm green" href="index.html" aria-label="${esc(t.home)}" data-tip="${esc(t.home)}">${icon("home", 18)}</a>
+      <div class="address" aria-hidden="true">${icon("globe", 16)}<span>${esc(location.host || "tjsif-aida2026.pages.dev")}${crumbs}</span></div>
+      <form class="gsearch" role="search" action="country.html"><input type="hidden" name="c" value="ALL">
+        <label class="sr-only" for="gq">${esc(t.gsearch)}</label><input id="gq" name="q" type="search" placeholder="${esc(t.gsearch)}" enterkeyhint="search" autocomplete="off">
+        <button type="submit" aria-label="${esc(t.searchBtn)}">${icon("search", 18)}</button></form>
+      <div class="lang" role="group" aria-label="Language">${LANGS.map((l) => `<button type="button" data-l="${l}" aria-pressed="${l === lang}">${{ en: "EN", th: "ไทย", ja: "日本" }[l]}</button>`).join("")}</div>
+    </div>
+    <nav class="tabs" aria-label="Main">
+      ${tab("home", "index.html", t.home, icon("home"))}${tab("map", "index.html#map", t.map, icon("map"))}
+      ${tab("TH", "country.html?c=TH", t.thailand, FLAG.TH)}${tab("JP", "country.html?c=JP", t.japan, FLAG.JP)}
+      ${tab("ask", "chat.html", "AIDA", icon("chat"))}
+    </nav>
+    <div class="viewport"><aside class="gadgets" aria-label="Gadgets"></aside></div>
+    <div class="statusbar" role="contentinfo"><span>${icon("globe", 16)}${esc(t.statusDone)}</span><span class="mid" data-count></span>
+      <span class="right"><span class="signal" aria-hidden="true"><i style="height:4px"></i><i style="height:7px"></i><i style="height:10px"></i><i style="height:12px"></i></span>${esc(t.internet)}</span></div>
+  </div>`;
+  document.body.prepend(desk);
+  const vp = desk.querySelector(".viewport");
+  main.id = "main"; vp.prepend(main);
+  const foot = document.createElement("footer"); foot.className = "pagefoot";
+  foot.innerHTML = `<span>${esc(t.footer)} ${esc(t.credits)}</span><span>Thailand–Japan Student ICT Fair 2026, PCSHS Buriram</span>`;
+  main.append(foot);
+  document.body.insertAdjacentHTML("afterbegin", `<div class="desktop-bg" data-parallax="0.04" style="background-image:url('assets/img/bg/${bg === "hill" ? "hero-tree-hill-1280" : "water-sea-1280"}.webp')"></div>`);
+
+  desk.querySelectorAll("[data-l]").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.l)));
+  const back = desk.querySelector('[data-nav="back"]'), fwd = desk.querySelector('[data-nav="fwd"]');
+  if (history.length <= 1) back.disabled = true;
+  back.addEventListener("click", () => history.back()); fwd.addEventListener("click", () => history.forward());
+  gadgets(desk.querySelector(".gadgets"));
+  loadData().then((d) => { desk.querySelector("[data-count]").textContent = t.statusCount(d.meta.total, d.meta.with_poster); });
+  mountAmbient(document.body);
+  return { main, vp };
+}
+
+function gadgets(el) {
+  // 1. sound player
+  const days = Math.ceil((Date.parse("2026-12-21T00:00:00+07:00") - Date.now()) / 864e5);
+  const after = Date.now() > Date.parse("2026-12-24T00:00:00+07:00");
+  const countBody = after ? `<div class="lbl">${esc(t.countAfter)}</div>`
+    : days <= 0 ? `<div><div class="big" style="font-size:22px">${esc(t.countNow)}</div><div class="lbl">${esc(t.dates)}</div></div>`
+    : `<div><span class="big">${days}</span> <span class="lbl">${esc(t.countDays(days))}</span><div class="lbl">${esc(t.dates)}</div></div>`;
+  el.innerHTML = `
+  <section class="pane gadget"><h2 class="pane-title">${icon("note")}${esc(t.sound)}</h2><div class="pane-body">
+    <div class="np"><span class="disc">${icon("disc")}</span><div><small>${esc(t.nowPlaying)}</small><b>${esc(t.ambName)}</b><small>${esc(t.ambSub)}</small></div>
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+    <div class="srow"><button class="roundbtn sm" type="button" data-amb aria-pressed="false"></button>
+      <label><span class="sr-only">${esc(t.ambOn)} ${esc(t.vol)}</span><input type="range" min="0" max="1" step="0.05" data-ambvol></label></div>
+    <div class="srow"><label><input type="checkbox" data-ui> ${esc(t.uiOn)}</label><input type="range" min="0" max="1" step="0.05" data-uivol aria-label="${esc(t.uiOn)} ${esc(t.vol)}"></div>
+    <p class="gnote">${esc(t.soundNote)}</p></div></section>
+  <section class="pane gadget"><h2 class="pane-title">${icon("sun")}${esc(t.countTitle)}</h2><div class="pane-body">
+    <div class="count">${icon("sun")}${countBody}</div><div class="lbl" style="margin-top:6px;font-size:12.5px;color:var(--ink-soft)">${esc(t.venue)}</div><div class="count-pic" role="img" aria-label=""></div></div></section>
+  <section class="pane gadget"><h2 class="pane-title">${icon("leaf")}${esc(t.quick)}</h2>
+    <ul class="qlinks"><li><a href="index.html#map">${icon("map")}${esc(t.map)}</a></li><li><a href="country.html?c=TH">${FLAG.TH}${esc(t.exploreTH)}</a></li>
+      <li><a href="country.html?c=JP">${FLAG.JP}${esc(t.exploreJP)}</a></li><li><a href="chat.html">${icon("chat")}${esc(t.ask)}</a></li></ul></section>`;
+  const amb = el.querySelector("[data-amb]"), disc = el.querySelector(".disc"), eq = el.querySelector(".eq");
+  const ambVol = el.querySelector("[data-ambvol]"), ui = el.querySelector("[data-ui]"), uiVol = el.querySelector("[data-uivol]");
+  const paint = () => {
+    const on = sound.prefs.amb;
+    amb.innerHTML = on ? `<svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="8" width="5" height="16" rx="1" fill="#fff"/><rect x="18" y="8" width="5" height="16" rx="1" fill="#fff"/></svg>`
+      : `<svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M11 7l15 9-15 9z" fill="#fff"/></svg>`;
+    amb.setAttribute("aria-pressed", on); amb.setAttribute("aria-label", on ? t.pauseAmb : t.playAmb); amb.dataset.tip = on ? t.pauseAmb : t.playAmb;
+    const playing = sound.ambientPlaying(); disc.classList.toggle("on", playing); eq.classList.toggle("on", playing);
+    ambVol.value = sound.prefs.ambVol; ui.checked = sound.prefs.ui; uiVol.value = sound.prefs.uiVol;
+  };
+  amb.addEventListener("click", () => sound.setAmbient(!sound.prefs.amb));
+  ambVol.addEventListener("input", () => sound.setAmbVol(+ambVol.value));
+  ui.addEventListener("change", () => sound.setUi(ui.checked));
+  uiVol.addEventListener("input", () => sound.setUiVol(+uiVol.value));
+  sound.onChange(paint); paint();
+}
+export { sound };

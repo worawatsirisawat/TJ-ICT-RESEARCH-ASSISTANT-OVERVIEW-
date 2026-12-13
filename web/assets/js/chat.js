@@ -1,10 +1,11 @@
 // AIDA chat page: sends questions to /api/chat and shows answers with project links.
-import { t, lang, esc, topbar } from "./common.js";
+import { t, lang, esc, frame, sound } from "./common.js";
+import { icon } from "./icons.js";
 
-topbar("ask");
-document.documentElement.lang = lang;
-document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = t[el.dataset.t]));
 document.title = `${t.aidaTitle} · TJ-SIF 2026`;
+document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = t[el.dataset.t]));
+frame("ask", { crumb: "AIDA" });
+document.querySelector(".cico").innerHTML = icon("chat", 22);
 
 const log = document.querySelector(".log");
 const form = document.querySelector(".composer");
@@ -74,7 +75,7 @@ async function ask(q) {
   q = q.trim();
   if (!q || busy) return;
   busy = true; sendBtn.disabled = true; starters.hidden = true;
-  bubble("me", esc(q));
+  bubble("me", esc(q)); sound.whoosh();
   box.value = ""; grow();
   const wait = bubble("bot", `<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr-only">${esc(t.aidaThinking)}</span>`, "waiting");
   let data, err;
@@ -90,7 +91,7 @@ async function ask(q) {
   if (err) {
     bubble("bot", `<p>${esc(t.aidaErr[err] || t.aidaErr.model_down)}</p>`, "error");
   } else {
-    bubble("bot", format(data.answer) + sources(data.sources));
+    bubble("bot", format(data.answer) + sources(data.sources)); sound.chime();
     history.push({ role: "user", content: q }, { role: "assistant", content: data.answer });
     history = history.slice(-6);
   }

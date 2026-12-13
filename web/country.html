@@ -4,24 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Posters · TJ-SIF 2026</title>
-<meta name="theme-color" content="#7fd0fb">
+<meta name="theme-color" content="#1aa3ec">
 <link rel="icon" href="assets/img/tj_logo.png">
 <link rel="stylesheet" href="assets/vendor/photoswipe.css">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/aero.css">
 </head>
 <body>
-<header data-topbar></header>
-<main class="wrap">
-  <section class="country-hero"><h1></h1><p></p></section>
-  <div class="tools glass">
-    <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-      <span class="sr-only" data-t="search"></span><input type="search" autocomplete="off" enterkeyhint="search"></label>
-    <div class="filter-row" role="group"></div>
-    <p class="result-note" aria-live="polite"></p>
+<main>
+  <section class="banner" aria-labelledby="c-title">
+    <div class="photo" data-parallax="-0.08"></div>
+    <div class="banner-copy"><h1 id="c-title"></h1><p></p></div>
+  </section>
+  <div class="pane tools">
+    <div class="pane-body">
+      <label class="search"><span class="sr-only" data-t="search"></span><span class="sico"></span><input class="field" type="search" autocomplete="off" enterkeyhint="search"></label>
+      <div class="filter-row" role="group"></div>
+      <p class="result-note" aria-live="polite"></p>
+    </div>
   </div>
-  <div id="gallery"></div>
+  <div id="gallery"><div class="loading"><span class="spinner" aria-hidden="true"></span></div></div>
 </main>
-<footer class="foot" data-footer></footer>
 <script type="module" src="assets/js/country.js"></script>
 </body>
 </html>
