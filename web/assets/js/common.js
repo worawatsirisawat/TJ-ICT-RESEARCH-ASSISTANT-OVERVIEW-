@@ -4,6 +4,10 @@ import * as sound from "./sound.js";
 import { mountAmbient } from "./ambient.js";
 export const T = {
   en: {
+    aquarium: "Aquarium", aqTitle: "Research Aquarium", aqLede: "Every fish is one project. Siamese fighting fish (betta) are projects from Thailand and koi are projects from Japan. The colour shows the topic, and similar projects swim together. Tap a fish to meet it.",
+    aqBetta: "Betta: projects from Thailand (Thailand's national aquatic animal)", aqKoi: "Koi: projects from Japan (Japan's beloved koi)", aqBettaShort: "Betta, Thailand", aqKoiShort: "Koi, Japan",
+    aqSearch: "Find a fish by title, code, student or school", aqFood: "Drop food", aqList: "List view", aqTank: "Tank view",
+    aqCount: (n) => `${n} fish in the tank`, aqMatch: (n) => (n === 1 ? "1 fish found" : `${n} fish found`), aqCard: "Meet 128 project fish swimming by topic.",
     home: "Home", statusDone: "Done", statusCount: (p, q) => `${p} projects, ${q} posters`, internet: "Internet",
     gsearch: "Search all 128 projects", searchBtn: "Search", back: "Back", forward: "Forward",
     sound: "Sound", nowPlaying: "Now playing", ambName: "Nature ambience", ambSub: "Water, breeze and birds", ambOn: "Nature sounds", uiOn: "Click sounds",
@@ -39,6 +43,10 @@ export const T = {
     notFound: "This project code was not found.", dragHint: "Drag the island to turn it", statProjects: "Projects", statPosters: "Posters", statPapers: "Full papers", footer: "Data from the TJ-SIF 2026 Abstract Book and full papers.",
   },
   th: {
+    aquarium: "อควาเรียม", aqTitle: "อควาเรียมงานวิจัย", aqLede: "ปลาแต่ละตัวคือหนึ่งโครงงาน ปลากัดคือโครงงานจากไทย ปลาคาร์ปคือโครงงานจากญี่ปุ่น สีของปลาบอกหมวด และโครงงานที่คล้ายกันจะว่ายอยู่ด้วยกัน แตะปลาเพื่อทำความรู้จัก",
+    aqBetta: "ปลากัด: โครงงานจากไทย (สัตว์น้ำประจำชาติไทย)", aqKoi: "ปลาคาร์ป (โค่ย): โครงงานจากญี่ปุ่น", aqBettaShort: "ปลากัด ไทย", aqKoiShort: "ปลาคาร์ป ญี่ปุ่น",
+    aqSearch: "หาปลาจากชื่อเรื่อง รหัส นักเรียน หรือโรงเรียน", aqFood: "โปรยอาหาร", aqList: "ดูแบบรายการ", aqTank: "ดูแบบตู้ปลา",
+    aqCount: (n) => `ปลาในตู้ ${n} ตัว`, aqMatch: (n) => `พบปลา ${n} ตัว`, aqCard: "พบปลา 128 ตัวจาก 128 โครงงาน ว่ายเป็นฝูงตามหมวด",
     home: "หน้าแรก", statusDone: "เสร็จสิ้น", statusCount: (p, q) => `${p} โครงงาน โปสเตอร์ ${q} เรื่อง`, internet: "อินเทอร์เน็ต",
     gsearch: "ค้นหาจากทั้ง 128 โครงงาน", searchBtn: "ค้นหา", back: "ย้อนกลับ", forward: "ไปข้างหน้า",
     sound: "เสียง", nowPlaying: "กำลังเล่น", ambName: "เสียงธรรมชาติ", ambSub: "สายน้ำ สายลม และนกร้อง", ambOn: "เสียงธรรมชาติ", uiOn: "เสียงคลิก",
@@ -74,6 +82,10 @@ export const T = {
     notFound: "ไม่พบรหัสโครงงานนี้", dragHint: "ลากเกาะเพื่อหมุนดู", statProjects: "โครงงาน", statPosters: "โปสเตอร์", statPapers: "Full paper", footer: "ข้อมูลจากเล่ม Abstract และ Full paper ของงาน TJ-SIF 2026",
   },
   ja: {
+    aquarium: "水族館", aqTitle: "研究アクアリウム", aqLede: "魚1匹が1つの研究です。ベタ（タイの国の水生動物）はタイの研究、錦鯉は日本の研究。色は分野を表し、似た研究どうしは一緒に泳ぎます。魚をタップすると紹介が開きます。",
+    aqBetta: "ベタ：タイの研究（タイの国の水生動物）", aqKoi: "錦鯉：日本の研究（日本で愛される鯉）", aqBettaShort: "ベタ・タイ", aqKoiShort: "錦鯉・日本",
+    aqSearch: "タイトル・番号・生徒・学校で魚を探す", aqFood: "えさをまく", aqList: "リスト表示", aqTank: "水槽表示",
+    aqCount: (n) => `水槽の魚 ${n}匹`, aqMatch: (n) => `${n}匹見つかりました`, aqCard: "分野ごとに群れで泳ぐ128匹の研究の魚に会いに行こう。",
     home: "ホーム", statusDone: "完了", statusCount: (p, q) => `研究${p}件、ポスター${q}件`, internet: "インターネット",
     gsearch: "128件の研究をすべて検索", searchBtn: "検索", back: "戻る", forward: "進む",
     sound: "サウンド", nowPlaying: "再生中", ambName: "自然の音", ambSub: "水、そよ風、鳥のさえずり", ambOn: "自然の音", uiOn: "クリック音",
@@ -202,7 +214,7 @@ export function frame(current, { bg = "water", crumb = "", wide = false } = {}) 
     <nav class="tabs" aria-label="Main">
       ${tab("home", "index.html", t.home, icon("home"))}${tab("map", "index.html#map", t.map, icon("map"))}
       ${tab("TH", "country.html?c=TH", t.thailand, FLAG.TH)}${tab("JP", "country.html?c=JP", t.japan, FLAG.JP)}
-      ${tab("ask", "chat.html", "AIDA", icon("chat"))}
+      ${tab("aquarium", "aquarium.html", t.aquarium, icon("fish"))}${tab("ask", "chat.html", "AIDA", icon("chat"))}
     </nav>
     <div class="viewport"><aside class="gadgets" aria-label="Gadgets"></aside></div>
     <div class="statusbar" role="contentinfo"><span>${icon("globe", 16)}${esc(t.statusDone)}</span><span class="mid" data-count></span>
@@ -245,7 +257,7 @@ function gadgets(el) {
     <div class="count">${icon("sun")}${countBody}</div><div class="lbl" style="margin-top:6px;font-size:12.5px;color:var(--ink-soft)">${esc(t.venue)}</div><div class="count-pic" role="img" aria-label=""></div></div></section>
   <section class="pane gadget"><h2 class="pane-title">${icon("leaf")}${esc(t.quick)}</h2>
     <ul class="qlinks"><li><a href="index.html#map">${icon("map")}${esc(t.map)}</a></li><li><a href="country.html?c=TH">${FLAG.TH}${esc(t.exploreTH)}</a></li>
-      <li><a href="country.html?c=JP">${FLAG.JP}${esc(t.exploreJP)}</a></li><li><a href="chat.html">${icon("chat")}${esc(t.ask)}</a></li></ul></section>`;
+      <li><a href="country.html?c=JP">${FLAG.JP}${esc(t.exploreJP)}</a></li><li><a href="aquarium.html">${icon("fish")}${esc(t.aqTitle)}</a></li><li><a href="chat.html">${icon("chat")}${esc(t.ask)}</a></li></ul></section>`;
   const amb = el.querySelector("[data-amb]"), disc = el.querySelector(".disc"), eq = el.querySelector(".eq");
   const ambVol = el.querySelector("[data-ambvol]"), ui = el.querySelector("[data-ui]"), uiVol = el.querySelector("[data-uivol]");
   const paint = () => {

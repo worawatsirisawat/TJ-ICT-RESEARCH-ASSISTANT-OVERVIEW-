@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Research Aquarium · TJ-SIF 2026</title>
+<meta name="theme-color" content="#1aa3ec">
+<link rel="icon" href="assets/img/tj_logo.png">
+<link rel="stylesheet" href="assets/css/aero.css">
+</head>
+<body>
+<main>
+  <section class="pane aq-win" aria-labelledby="aq-title">
+    <h1 class="pane-title aqua" id="aq-title" data-ico="fish"><span data-t="aqTitle"></span></h1>
+    <div class="aq-intro">
+      <p data-t="aqLede"></p>
+      <ul class="aq-key"><li class="betta"><span class="sw"></span><span data-t="aqBetta"></span></li><li class="koi"><span class="sw"></span><span data-t="aqKoi"></span></li></ul>
+    </div>
+    <div class="aq-tools">
+      <label class="search aq-search"><span class="sr-only" data-t="aqSearch"></span><span class="sico" data-ico="search"></span><input class="field" type="search" autocomplete="off" enterkeyhint="search"></label>
+      <button class="btn green small" type="button" data-food data-ico="leaf"><span data-t="aqFood"></span></button>
+      <button class="btn white small" type="button" data-list aria-pressed="false" data-ico="rss"><span data-t="aqList"></span></button>
+    </div>
+    <div class="aq-chips filter-row" role="group"></div>
+    <p class="aq-note result-note" aria-live="polite"></p>
+    <div class="tank">
+      <div class="fish-tip" hidden></div>
+      <div class="fish-card peek-like" role="dialog" aria-labelledby="fish-title" hidden></div>
+    </div>
+    <div class="fish-list" hidden></div>
+  </section>
+</main>
+<script type="module" src="assets/js/aquarium.js"></script>
+</body>
+</html>
