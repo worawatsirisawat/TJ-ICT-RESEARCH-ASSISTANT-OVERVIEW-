@@ -504,3 +504,18 @@ a.pill:hover { border-color: #3aa3e0; color: #005c9e; }
   .tab { padding: 6px 8px 7px; gap: 5px; font-size: 13px; }
   .tab.t-home .tl, .tab.t-map .tl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 }
+
+/* wide pages (country galleries): the window fills almost the whole screen, gadgets go below */
+.wide .desk { padding: 12px clamp(6px, 1.2vw, 18px) 18px; }
+.wide .browser { max-width: none; }
+.wide .viewport { grid-template-columns: minmax(0, 1fr); }
+.wide .gadgets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.wide .banner { min-height: 112px; }
+.wide .grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+@media (min-width: 1600px) { .wide .grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); } }
+@media (max-width: 720px) { .wide .desk { padding: 0; } .wide .gadgets { grid-template-columns: 1fr; } }
+
+/* project poster: fit the whole poster on screen instead of filling the column width */
+.poster-full { justify-items: center; }
+.poster-full a { width: fit-content; max-width: 100%; }
+.poster-full img { width: auto; max-width: 100%; height: auto; max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); object-fit: contain; }

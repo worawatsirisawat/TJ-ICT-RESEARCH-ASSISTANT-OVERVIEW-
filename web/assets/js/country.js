@@ -6,7 +6,7 @@ const qp = new URLSearchParams(location.search), cp = qp.get("c");
 const iso = cp === "JP" ? "JP" : cp === "ALL" ? "ALL" : "TH";
 const cName = iso === "ALL" ? `${t.thailand} + ${t.japan}` : countryName(iso);
 document.title = `${cName} · TJ-SIF 2026`;
-frame(iso === "ALL" ? "" : iso, { crumb: cName });
+frame(iso === "ALL" ? "" : iso, { crumb: cName, wide: true });
 document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = t[el.dataset.t]));
 document.querySelector(".sico").innerHTML = icon("search", 20);
 

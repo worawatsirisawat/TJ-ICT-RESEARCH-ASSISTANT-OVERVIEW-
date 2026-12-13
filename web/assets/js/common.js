@@ -178,8 +178,9 @@ export function posterSize(img) { // size of the full WebP, for the zoom viewer
 
 // ---------- Frutiger Aero browser frame ----------
 // Wraps the page's <main> in a Vista-style browser window with toolbar, tabs, gadgets and status bar.
-export function frame(current, { bg = "water", crumb = "" } = {}) {
+export function frame(current, { bg = "water", crumb = "", wide = false } = {}) {
   mountIconDefs();
+  if (wide) document.body.classList.add("wide");
   const main = document.querySelector("main");
   const desk = document.createElement("div"); desk.className = "desk";
   const crumbs = crumb ? ` <span aria-hidden="true">›</span> <b>${esc(crumb)}</b>` : "";
