@@ -1,11 +1,11 @@
 // AIDA chat: Cloudflare Pages Function at /api/chat
-// - GET  /api/chat?d=<deviceId>  -> { left, limit }
-// - POST /api/chat { d, q, history?, lang? } -> { answer, sources, left, limit }
+// - GET  /api/chat -> { unlimited: true }
+// - POST /api/chat { q, history?, lang? } -> { answer, sources }
 // Finds the projects that best match the question (BM25 over data/aida.json),
 // then asks Typhoon to answer from those projects only.
 // Secrets/bindings (set in the Cloudflare dashboard, never in code):
-//   TYPHOON_API_KEY (secret), AIDA_KV (KV namespace)
-// Optional vars: TYPHOON_URL, TYPHOON_MODEL, DAILY_PER_DEVICE (20), DAILY_PER_IP (300), DAILY_GLOBAL (1000)
+//   TYPHOON_API_KEY (secret)
+// Optional vars: TYPHOON_URL, TYPHOON_MODEL, BURST_PER_MIN (120). AIDA_KV is no longer needed.
 
 import { buildIndex, search } from "../_lib/search.js";
 
@@ -15,9 +15,7 @@ let INDEX = null; // cached per worker instance
 const json = (obj, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 
-const bangkokDay = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
 const num = (v, d) => (Number.isFinite(+v) && +v > 0 ? +v : d);
-const okDevice = (d) => typeof d === "string" && /^[a-z0-9-]{16,64}$/i.test(d);
 
 function sameOrigin(request) {
   const o = request.headers.get("origin");
@@ -64,47 +62,36 @@ ${catalogue}
 ${detail}`;
 }
 
-// ---------- rate limit ----------
-async function counts(env, day, device, ip) {
-  const [d, i, g] = await Promise.all([
-    env.AIDA_KV.get(`d:${day}:${device}`), env.AIDA_KV.get(`i:${day}:${ip}`), env.AIDA_KV.get(`g:${day}`),
-  ]);
-  return { d: +d || 0, i: +i || 0, g: +g || 0 };
-}
-async function bump(env, day, device, ip, c) {
-  const ttl = { expirationTtl: 60 * 60 * 48 };
-  await Promise.all([
-    env.AIDA_KV.put(`d:${day}:${device}`, String(c.d + 1), ttl),
-    env.AIDA_KV.put(`i:${day}:${ip}`, String(c.i + 1), ttl),
-    env.AIDA_KV.put(`g:${day}`, String(c.g + 1), ttl),
-  ]);
+// ---------- burst guard ----------
+// No daily limit. Cloudflare's free KV allows only 1,000 writes a day, so counting every question there would
+// itself break AIDA on a busy day. Instead, a best-effort in-memory guard stops floods from one network address
+// (BURST_PER_MIN, default 120 questions a minute per address, high because a school WiFi shares one address, per server instance). Typhoon's own rate limits also apply.
+const hits = new Map();
+function tooFast(ip, perMin) {
+  const now = Date.now(), list = (hits.get(ip) || []).filter((t) => now - t < 60000);
+  if (list.length >= perMin) { hits.set(ip, list); return true; }
+  list.push(now); hits.set(ip, list);
+  if (hits.size > 5000) hits.clear();
+  return false;
 }
 
 // ---------- handlers ----------
-export async function onRequestGet({ request, env }) {
-  const device = new URL(request.url).searchParams.get("d");
-  const limit = num(env.DAILY_PER_DEVICE, 20);
-  if (!okDevice(device) || !env.AIDA_KV) return json({ left: limit, limit });
-  const ip = request.headers.get("cf-connecting-ip") || "local";
-  const c = await counts(env, bangkokDay(), device, ip);
-  return json({ left: Math.max(0, limit - c.d), limit });
+export async function onRequestGet() {
+  return json({ unlimited: true });
 }
 
 export async function onRequestPost({ request, env }) {
   if (!sameOrigin(request)) return json({ error: "origin" }, 403);
-  if (!env.TYPHOON_API_KEY || !env.AIDA_KV) return json({ error: "setup" }, 503);
+  if (!env.TYPHOON_API_KEY) return json({ error: "setup" }, 503);
 
   let body;
   try { body = await request.json(); } catch { return json({ error: "bad_request" }, 400); }
-  const device = body.d, q = String(body.q || "").trim().slice(0, 500);
+  const q = String(body.q || "").trim().slice(0, 500);
   const lang = ["en", "th", "ja"].includes(body.lang) ? body.lang : "en";
-  if (!okDevice(device) || !q) return json({ error: "bad_request" }, 400);
+  if (!q) return json({ error: "bad_request" }, 400);
 
-  const limit = num(env.DAILY_PER_DEVICE, 20);
-  const day = bangkokDay(), ip = request.headers.get("cf-connecting-ip") || "local";
-  const c = await counts(env, day, device, ip);
-  if (c.d >= limit) return json({ error: "device_limit", left: 0, limit }, 429);
-  if (c.i >= num(env.DAILY_PER_IP, 300) || c.g >= num(env.DAILY_GLOBAL, 1000)) return json({ error: "busy", left: limit - c.d, limit }, 429);
+  const ip = request.headers.get("cf-connecting-ip") || "local";
+  if (tooFast(ip, num(env.BURST_PER_MIN, 120))) return json({ error: "busy" }, 429);
 
   const idx = await getIndex(env, request);
   const history = (Array.isArray(body.history) ? body.history : []).slice(-4)
@@ -128,17 +115,16 @@ export async function onRequestPost({ request, env }) {
         temperature: 0.3, max_tokens: 700,
       }),
     });
-  } catch { return json({ error: "model_down", left: limit - c.d, limit }, 502); }
-  if (r.status === 429) return json({ error: "busy", left: limit - c.d, limit }, 429);
-  if (!r.ok) return json({ error: "model_down", left: limit - c.d, limit }, 502);
+  } catch { return json({ error: "model_down" }, 502); }
+  if (r.status === 429) return json({ error: "busy" }, 429);
+  if (!r.ok) return json({ error: "model_down" }, 502);
 
   const out = await r.json();
   let answer = String(out?.choices?.[0]?.message?.content || "").replace(/<think>[\s\S]*?<\/think>/g, "").trim();
-  if (!answer) return json({ error: "model_down", left: limit - c.d, limit }, 502);
+  if (!answer) return json({ error: "model_down" }, 502);
 
-  await bump(env, day, device, ip, c); // count only questions that got an answer
   const cited = [...new Set((answer.match(/\b(?:RAC|AVI|SSE|IOT|RLT)-\d{2}\b/g) || []))].filter((x) => idx.byCode.has(x));
   const sources = (cited.length ? cited : hits.slice(0, 3).map((p) => p.code))
     .map((code) => { const p = idx.byCode.get(code); return { code, title: p.title, country: p.country }; });
-  return json({ answer, sources, left: Math.max(0, limit - c.d - 1), limit });
+  return json({ answer, sources });
 }

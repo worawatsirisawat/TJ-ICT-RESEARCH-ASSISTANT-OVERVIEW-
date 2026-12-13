@@ -23,11 +23,20 @@
     </div>
     <div class="aq-chips filter-row" role="group"></div>
     <p class="aq-note result-note" aria-live="polite"></p>
-    <div class="tank">
-      <div class="fish-tip" hidden></div>
-      <div class="fish-card peek-like" role="dialog" aria-labelledby="fish-title" hidden></div>
+    <div class="aq-main">
+      <div class="tank">
+        <div class="fish-tip" hidden></div>
+        <div class="aq-toast" aria-live="polite" hidden></div>
+        <button class="aq-mini" type="button" hidden></button>
+      </div>
+      <div class="fish-list" hidden></div>
+      <aside class="aq-side" aria-label="Aquarium sidebar">
+        <div class="side-tabs" role="tablist"><button role="tab" data-st="fish" aria-selected="true"></button><button role="tab" data-st="journal" aria-selected="false"></button></div>
+        <div class="side-info" tabindex="0"></div>
+        <div class="side-game"></div>
+        <div class="up-sheet" hidden></div>
+      </aside>
     </div>
-    <div class="fish-list" hidden></div>
   </section>
 </main>
 <script type="module" src="assets/js/aquarium.js"></script>

@@ -4,6 +4,7 @@ import * as sound from "./sound.js";
 import { mountAmbient } from "./ambient.js";
 export const T = {
   en: {
+    aidaClear: "Clear chat history", aidaClearSure: "Tap again to erase", aidaSavedHere: "Your chat is saved only on this device.",
     rights: "© 2026 Mr. Worawat Sirisawat. All rights reserved. Data analysis and vibe coding by Mr. Worawat Sirisawat.",
     aquarium: "Aquarium", aqTitle: "Research Aquarium", aqLede: "Every fish is one project. Siamese fighting fish (betta) are projects from Thailand and koi are projects from Japan. The colour shows the topic, and similar projects swim together. Tap a fish to meet it.",
     aqBetta: "Betta: projects from Thailand (Thailand's national aquatic animal)", aqKoi: "Koi: projects from Japan (Japan's beloved koi)", aqBettaShort: "Betta, Thailand", aqKoiShort: "Koi, Japan",
@@ -44,6 +45,7 @@ export const T = {
     notFound: "This project code was not found.", dragHint: "Drag the island to turn it", statProjects: "Projects", statPosters: "Posters", statPapers: "Full papers", footer: "Data from the TJ-SIF 2026 Abstract Book and full papers.",
   },
   th: {
+    aidaClear: "ลบประวัติแชต", aidaClearSure: "แตะอีกครั้งเพื่อลบ", aidaSavedHere: "ประวัติแชตบันทึกไว้ในเครื่องนี้เท่านั้น",
     rights: "© 2569 นายวรวรรธน์ ศิริสวัสดิ์ สงวนลิขสิทธิ์ วิเคราะห์ข้อมูลและ Vibe Coding โดย นายวรวรรธน์ ศิริสวัสดิ์",
     aquarium: "อควาเรียม", aqTitle: "อควาเรียมงานวิจัย", aqLede: "ปลาแต่ละตัวคือหนึ่งโครงงาน ปลากัดคือโครงงานจากไทย ปลาคาร์ปคือโครงงานจากญี่ปุ่น สีของปลาบอกหมวด และโครงงานที่คล้ายกันจะว่ายอยู่ด้วยกัน แตะปลาเพื่อทำความรู้จัก",
     aqBetta: "ปลากัด: โครงงานจากไทย (สัตว์น้ำประจำชาติไทย)", aqKoi: "ปลาคาร์ป (โค่ย): โครงงานจากญี่ปุ่น", aqBettaShort: "ปลากัด ไทย", aqKoiShort: "ปลาคาร์ป ญี่ปุ่น",
@@ -84,6 +86,7 @@ export const T = {
     notFound: "ไม่พบรหัสโครงงานนี้", dragHint: "ลากเกาะเพื่อหมุนดู", statProjects: "โครงงาน", statPosters: "โปสเตอร์", statPapers: "Full paper", footer: "ข้อมูลจากเล่ม Abstract และ Full paper ของงาน TJ-SIF 2026",
   },
   ja: {
+    aidaClear: "チャット履歴を消去", aidaClearSure: "もう一度タップで消去", aidaSavedHere: "チャットはこの端末にだけ保存されます。",
     rights: "© 2026 Worawat Sirisawat（ワラワット・シリサワット）. All rights reserved. データ分析・バイブコーディング：Worawat Sirisawat",
     aquarium: "水族館", aqTitle: "研究アクアリウム", aqLede: "魚1匹が1つの研究です。ベタ（タイの国の水生動物）はタイの研究、錦鯉は日本の研究。色は分野を表し、似た研究どうしは一緒に泳ぎます。魚をタップすると紹介が開きます。",
     aqBetta: "ベタ：タイの研究（タイの国の水生動物）", aqKoi: "錦鯉：日本の研究（日本で愛される鯉）", aqBettaShort: "ベタ・タイ", aqKoiShort: "錦鯉・日本",
@@ -227,7 +230,7 @@ export function frame(current, { bg = "water", crumb = "", wide = false } = {}) 
   const vp = desk.querySelector(".viewport");
   main.id = "main"; vp.prepend(main);
   const foot = document.createElement("footer"); foot.className = "pagefoot";
-  foot.innerHTML = `<span>${esc(t.footer)} ${esc(t.credits)}</span><span>${esc(t.rights)}</span>`;
+  foot.innerHTML = `<span lang="en">${esc(T.en.footer)} ${esc(T.en.credits)} SDG icons © United Nations.</span><span lang="en">${esc(T.en.rights)}</span>`; // disclaimers always in English
   main.append(foot);
   document.body.insertAdjacentHTML("afterbegin", `<div class="desktop-bg" data-parallax="0.04" style="background-image:url('assets/img/bg/${bg === "hill" ? "hero-tree-hill-1280" : "water-sea-1280"}.webp')"></div>`);
 

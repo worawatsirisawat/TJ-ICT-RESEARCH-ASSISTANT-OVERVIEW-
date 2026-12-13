@@ -9,12 +9,69 @@ import { icon } from "./icons.js";
 document.title = `${t.aqTitle} · TJ-SIF 2026`;
 document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = t[el.dataset.t]));
 document.querySelectorAll("[data-ico]").forEach((el) => el.insertAdjacentHTML("afterbegin", icon(el.dataset.ico)));
-frame("aquarium", { crumb: t.aquarium });
+frame("aquarium", { crumb: t.aquarium, wide: true });
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const lowfx = document.documentElement.classList.contains("lowfx");
-const data = await loadData();
+const [data, AN] = await Promise.all([loadData(), fetch("data/analysis.json").then((r) => r.json())]);
 const SEC = Object.fromEntries(data.sections.map((s) => [s.id, s]));
+const G = {
+  en: { fishTab: "Fish", journal: "Journal", pick: "Tap a fish to meet its project. Tap anywhere in the water to drop food.", level: (n) => `Level ${n}`, xp: (a, b) => `${a}/${b} food to next level`, maxed: "Fully grown",
+    feedThis: "Feed this fish", food: "Food", pearls: "Pearls", refillIn: (s) => `+1 in ${s}s`, full: "Full", upgrades: "Upgrades", noFood: (s) => `Out of food. +1 in ${s}s`,
+    locked: (n) => `Feed ${n} more to unlock`, helps: "Who it helps", good: "Its strength", sdgs: "Sustainable Development Goals", links: "Connections",
+    same: "Same goal", works: "Works well with", golden: "Golden fish: every insight unlocked", up: (c, l) => `${c} grew to level ${l}!`, unlockedSDG: "New SDG in your album",
+    insights: (n) => `${n} of 128 projects analysed`, album: "SDG album", albumNote: "A goal lights up when a fish that supports it reaches level 3.",
+    panels: "Fair analysis", unlockAt: (n) => `Unlocks at ${n} analysed projects`, chartCountry: "Projects per SDG, Thailand vs Japan", chartTopic: "Topics and the goals they serve",
+    collab: "Thai–Japanese collaboration ideas", collabNote: "Pairs that share a goal and could complement each other.",
+    capUp: "Bigger food jar", refillUp: "Faster refill", richUp: "Richer food", autoUp: "Auto-feeder", coral: "Coral reef", chest: "Treasure chest", stone: "Bubble stone",
+    capD: "+5 food storage", refillD: "Food refills 20% faster", richD: "+1 growth per bite", autoD: "Drops food by itself", coralD: "Colourful coral garden", chestD: "Gives a pearl every 30 s", stoneD: "A column of bubbles",
+    buy: "Buy", owned: "Owned", max: "Max", close: "Close", reset: "Reset game", resetSure: "Tap again to erase your aquarium progress", saved: "Progress saves on this device.",
+    roles: { sense: "Sensing", analyse: "AI analysis", act: "Robot / device", app: "App / service", learn: "Learning", science: "Science study" }, detailsBelow: "Details below", feedAll: "Scatter food" },
+  th: { fishTab: "ปลา", journal: "สมุดบันทึก", pick: "แตะปลาเพื่อดูโครงงาน แตะตรงไหนในน้ำก็ได้เพื่อโปรยอาหาร", level: (n) => `เลเวล ${n}`, xp: (a, b) => `กินอีก ${b - a} ครั้งเพื่อเลเวลถัดไป (${a}/${b})`, maxed: "โตเต็มที่แล้ว",
+    feedThis: "ให้อาหารปลาตัวนี้", food: "อาหาร", pearls: "ไข่มุก", refillIn: (s) => `+1 ใน ${s} วิ`, full: "เต็ม", upgrades: "อัปเกรด", noFood: (s) => `อาหารหมด +1 ใน ${s} วิ`,
+    locked: (n) => `ให้อาหารอีก ${n} ครั้งเพื่อปลดล็อก`, helps: "ช่วยใคร", good: "จุดเด่น", sdgs: "เป้าหมายการพัฒนาที่ยั่งยืน (SDGs)", links: "ความเชื่อมโยง",
+    same: "เป้าหมายเดียวกัน", works: "ทำงานร่วมกันได้ดีกับ", golden: "ปลาทอง: ปลดล็อกข้อมูลครบแล้ว", up: (c, l) => `${c} โตถึงเลเวล ${l}!`, unlockedSDG: "ได้ SDG ใหม่ในอัลบั้ม",
+    insights: (n) => `วิเคราะห์แล้ว ${n} จาก 128 โครงงาน`, album: "อัลบั้ม SDGs", albumNote: "เป้าหมายจะสว่างขึ้นเมื่อปลาที่สนับสนุนเป้าหมายนั้นถึงเลเวล 3",
+    panels: "บทวิเคราะห์ภาพรวมงาน", unlockAt: (n) => `ปลดล็อกเมื่อวิเคราะห์ครบ ${n} โครงงาน`, chartCountry: "จำนวนโครงงานต่อ SDG ไทยเทียบญี่ปุ่น", chartTopic: "หมวดโครงงานกับเป้าหมายที่สนับสนุน",
+    collab: "ไอเดียความร่วมมือไทย–ญี่ปุ่น", collabNote: "คู่โครงงานที่มีเป้าหมายเดียวกันและเสริมกันได้",
+    capUp: "โหลอาหารใหญ่ขึ้น", refillUp: "เติมอาหารเร็วขึ้น", richUp: "อาหารคุณภาพสูง", autoUp: "เครื่องให้อาหารอัตโนมัติ", coral: "แนวปะการัง", chest: "หีบสมบัติ", stone: "หินฟองอากาศ",
+    capD: "เก็บอาหารเพิ่ม 5", refillD: "เติมเร็วขึ้น 20%", richD: "โตเพิ่ม +1 ต่อคำ", autoD: "โปรยอาหารเอง", coralD: "สวนปะการังหลากสี", chestD: "ให้ไข่มุกทุก 30 วิ", stoneD: "สายฟองอากาศ",
+    buy: "ซื้อ", owned: "มีแล้ว", max: "สูงสุด", close: "ปิด", reset: "เริ่มเกมใหม่", resetSure: "แตะอีกครั้งเพื่อลบความคืบหน้าทั้งหมด", saved: "ความคืบหน้าบันทึกไว้ในเครื่องนี้",
+    roles: { sense: "เซนเซอร์", analyse: "วิเคราะห์ด้วย AI", act: "หุ่นยนต์/อุปกรณ์", app: "แอป/บริการ", learn: "การเรียนรู้", science: "งานวิจัยวิทยาศาสตร์" }, detailsBelow: "ดูรายละเอียดด้านล่าง", feedAll: "โปรยอาหาร" },
+  ja: { fishTab: "魚", journal: "観察日記", pick: "魚をタップすると研究が開きます。水の中をタップするとえさが落ちます。", level: (n) => `レベル${n}`, xp: (a, b) => `次のレベルまで ${a}/${b}`, maxed: "最大まで成長",
+    feedThis: "この魚にえさをあげる", food: "えさ", pearls: "真珠", refillIn: (s) => `${s}秒で+1`, full: "満タン", upgrades: "アップグレード", noFood: (s) => `えさ切れ。${s}秒で+1`,
+    locked: (n) => `あと${n}回えさで解放`, helps: "だれの役に立つ", good: "強み", sdgs: "持続可能な開発目標（SDGs）", links: "つながり",
+    same: "同じ目標", works: "相性の良い研究", golden: "金色の魚：すべて解放済み", up: (c, l) => `${c}がレベル${l}に成長！`, unlockedSDG: "アルバムに新しいSDG",
+    insights: (n) => `128件中${n}件を分析済み`, album: "SDGsアルバム", albumNote: "その目標を支える魚がレベル3になると点灯します。",
+    panels: "フェア全体の分析", unlockAt: (n) => `${n}件分析すると解放`, chartCountry: "SDGごとの研究数（タイ・日本）", chartTopic: "分野とSDGsの関係",
+    collab: "日タイ協力のアイデア", collabNote: "同じ目標をもち、補い合える研究のペア。",
+    capUp: "大きなえさ入れ", refillUp: "補充を速く", richUp: "栄養たっぷりのえさ", autoUp: "自動えさやり機", coral: "サンゴ礁", chest: "宝箱", stone: "エアストーン",
+    capD: "えさ+5", refillD: "補充が20%速い", richD: "1口ごとの成長+1", autoD: "自動でえさを落とす", coralD: "色とりどりのサンゴ", chestD: "30秒ごとに真珠1つ", stoneD: "泡の柱",
+    buy: "購入", owned: "所持", max: "最大", close: "閉じる", reset: "ゲームをリセット", resetSure: "もう一度タップで進行状況を消去", saved: "進行状況はこの端末に保存されます。",
+    roles: { sense: "センシング", analyse: "AI分析", act: "ロボット・装置", app: "アプリ・サービス", learn: "学び", science: "科学研究" }, detailsBelow: "詳細は下に", feedAll: "えさをまく" },
+}[lang];
+const sdgName = (g) => AN.sdgs[g][lang] || AN.sdgs[g].en;
+const sdgImg = (g, cls = "sdg") => `<img class="${cls}" src="assets/img/sdg/sdg-${String(g).padStart(2, "0")}.webp" alt="SDG ${g}: ${esc(AN.sdgs[g].en)}" title="SDG ${g}: ${esc(sdgName(g))}" width="64" height="64" loading="lazy">`;
+
+// ---------- game state (saved on this device) ----------
+const KEY = "tjsif-aqua-v1", LV = [0, 3, 6, 10, 15];
+const UP = { cap: [10, 25, 50, 90], refill: [15, 35, 70, 120], rich: [30, 80, 160], auto: [40, 100, 200] }, DECO = { coral: 20, stone: 30, chest: 40 };
+const fresh = () => ({ v: 1, pearls: 0, food: 10, t: Date.now(), up: { cap: 0, refill: 0, rich: 0, auto: 0 }, deco: {}, xp: {} });
+let game = (() => { try { const g = JSON.parse(localStorage.getItem(KEY)); if (g && g.v === 1) return { ...fresh(), ...g, up: { ...fresh().up, ...g.up } }; } catch {} return fresh(); })();
+let saveTimer = 0;
+const save = () => { clearTimeout(saveTimer); saveTimer = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(game)); } catch {} }, 300); };
+const saveNow = () => { try { localStorage.setItem(KEY, JSON.stringify(game)); } catch {} };
+addEventListener("pagehide", saveNow); document.addEventListener("visibilitychange", () => document.hidden && saveNow());
+const cap = () => 10 + 5 * game.up.cap, refillMs = () => 6000 * Math.pow(0.8, game.up.refill), bite = () => 1 + game.up.rich;
+const lvlOf = (xp) => { let l = 1; for (let i = 1; i < LV.length; i++) if (xp >= LV[i]) l = i + 1; return l; };
+const xpOf = (code) => game.xp[code] || 0;
+function refill() { // food comes back over time, even while away
+  const now = Date.now(), ms = refillMs();
+  if (game.food >= cap()) { game.t = now; return; }
+  const n = Math.floor((now - game.t) / ms);
+  if (n > 0) { game.food = Math.min(cap(), game.food + n); game.t = game.food >= cap() ? now : game.t + n * ms; save(); }
+}
+refill();
 
 // ---------- helpers ----------
 const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h >>> 0) / 4294967296; };
@@ -30,7 +87,6 @@ canvas.setAttribute("role", "img"); canvas.setAttribute("aria-label", t.aqLede);
 tankEl.prepend(canvas);
 const ctx = canvas.getContext("2d");
 const tip = document.querySelector(".fish-tip");
-const card = document.querySelector(".fish-card");
 const listEl = document.querySelector(".fish-list");
 const chipsEl = document.querySelector(".aq-chips");
 const searchEl = document.querySelector(".aq-search input");
@@ -108,7 +164,7 @@ class Fish {
       this.spine = Array.from({ length: N }, (_, i) => ({ x: this.pos.x - Math.cos(a) * i * this.seg(), y: this.pos.y - Math.sin(a) * i * this.seg() }));
     }
   }
-  len() { return L * this.k; }
+  len() { return L * this.k * (1 + 0.12 * (lvlOf(xpOf(this.p.code)) - 1)); }
   seg() { return this.len() / (N - 1) * (this.kind === "koi" ? 0.8 : 0.74); }
 }
 const fish = data.projects.map((p) => new Fish(p));
@@ -116,7 +172,7 @@ const sameTopic = (a, b) => a.p.section === b.p.section;
 const related = new Map(data.projects.map((p) => [p.code, new Set(p.related || [])]));
 
 // ---------- state ----------
-const pellets = [], bubbles = [];
+const pellets = [], bubbles = [], sparks = []; let autoT = 3, chestT = 30;
 let selected = null, hovered = null, active = new Set(data.sections.map((s) => s.id)), query = "";
 const kelp = [[0.03, 0.34, 1, 0], [0.13, 0.24, 0, 1], [0.27, 0.2, 1, 1], [0.44, 0.28, 0, 0], [0.6, 0.22, 1, 0], [0.74, 0.3, 0, 1], [0.88, 0.36, 1, 1], [0.97, 0.22, 0, 0]]
   .map(([x, h, kind, flip], i) => ({ x, h, img: kind ? algaRound : algaGrape, flip, ph: hash("kp" + i) * 6, back: i % 2 === 1 }));
@@ -146,8 +202,8 @@ function step(dt) {
     f.wander += (Math.random() - 0.5) * 2.2 * dt; ax += Math.cos(f.wander) * maxF * 0.4; ay += Math.sin(f.wander) * maxF * 0.1;
     // food
     let best = null, bd = (W * 0.35) ** 2;
-    for (const pl of pellets) { const d = (pl.x - f.pos.x) ** 2 + (pl.y - f.pos.y) ** 2; if (d < bd) { bd = d; best = pl; } }
-    if (best) { const dx = best.x - f.pos.x, dy = best.y - f.pos.y, d = Math.sqrt(bd) || 1; ax += (dx / d) * maxF * 2.4; ay += (dy / d) * maxF * 2.4; if (d < L0 * 0.28) best.eaten = true; }
+    for (const pl of pellets) { if (pl.for && pl.for !== f) continue; const d = (pl.x - f.pos.x) ** 2 + (pl.y - f.pos.y) ** 2; if (d < bd) { bd = d; best = pl; } }
+    if (best) { const dx = best.x - f.pos.x, dy = best.y - f.pos.y, d = Math.sqrt(bd) || 1; ax += (dx / d) * maxF * 2.4; ay += (dy / d) * maxF * 2.4; if (d < L0 * 0.3 && !best.eaten) { best.eaten = true; best.by = f; } }
     // glass and sand
     const m = L0 * 1.1;
     if (f.pos.x < m) ax += (m - f.pos.x) * 7; if (f.pos.x > W - m) ax -= (f.pos.x - (W - m)) * 7;
@@ -177,8 +233,13 @@ function step(dt) {
     }
   }
   for (const pl of pellets) { pl.vy = Math.min(pl.vy + 30 * dt, 34); pl.y += pl.vy * dt; pl.x += Math.sin(pl.y * 0.05 + pl.ph) * 6 * dt; if (pl.y > sandTop + 10) pl.life -= dt; }
-  for (let i = pellets.length - 1; i >= 0; i--) if (pellets[i].eaten || pellets[i].life <= 0) pellets.splice(i, 1);
-  if (!lowfx && Math.random() < dt * 4) bubbles.push({ x: [0.08, 0.5, 0.93][Math.floor(Math.random() * 3)] * W + (Math.random() - 0.5) * 12, y: H * 0.9, r: 1.5 + Math.random() * 4, ph: Math.random() * 6 });
+  for (let i = pellets.length - 1; i >= 0; i--) { const pl = pellets[i]; if (pl.eaten || pl.life <= 0) { pellets.splice(i, 1); if (pl.by) fed(pl.by, pl.xp); } }
+  // auto-feeder and treasure chest
+  if (game.up.auto) { autoT -= dt; if (autoT <= 0) { autoT = 12 / game.up.auto; pellets.push({ x: W * 0.9, y: H * 0.1, vy: 0, ph: Math.random() * 6, life: 2.5, xp: bite() }); } }
+  if (game.deco.chest) { chestT -= dt; if (chestT <= 0) { chestT = 30; game.pearls++; save(); paintGame(); burst(W * 0.82, H * 0.86, "#ffe27a"); } }
+  for (const s of sparks) { s.x += s.vx * dt; s.y += s.vy * dt; s.vy -= 10 * dt; s.life -= dt; }
+  for (let i = sparks.length - 1; i >= 0; i--) if (sparks[i].life <= 0) sparks.splice(i, 1);
+  if (!lowfx && Math.random() < dt * (game.deco.stone ? 12 : 4)) bubbles.push({ x: (game.deco.stone && Math.random() < 0.6 ? 0.36 : [0.08, 0.5, 0.93][Math.floor(Math.random() * 3)]) * W + (Math.random() - 0.5) * 12, y: H * 0.9, r: 1.5 + Math.random() * 4, ph: Math.random() * 6 });
   for (const b of bubbles) { b.y -= (28 + b.r * 9) * dt; b.x += Math.sin(b.y * 0.04 + b.ph) * 10 * dt; }
   for (let i = bubbles.length - 1; i >= 0; i--) if (bubbles[i].y < H * 0.06) bubbles.splice(i, 1);
 }
@@ -227,7 +288,8 @@ function drawFish(f) {
   const pts = bodyPoints(f), Lf = f.len(), c = f.col, tail = pts[N - 1], back = { x: -tail.tx, y: -tail.ty };
   ctx.save();
   ctx.globalAlpha = f.dim ? 0.16 : 1;
-  if (f === selected || f.lit) { ctx.shadowColor = f === selected ? "rgba(255,255,255,.95)" : "rgba(255,214,0,.95)"; ctx.shadowBlur = 18; }
+  const gold = lvlOf(xpOf(f.p.code)) >= 5;
+  if (f === selected || f.lit || gold) { ctx.shadowColor = f === selected ? "rgba(255,255,255,.95)" : "rgba(255,214,0,.95)"; ctx.shadowBlur = gold && f !== selected && !f.lit ? 12 : 18; }
   if (f.kind === "betta") {
     // flowing tail and long fins sit behind the body, fading toward the edges
     const tl = Lf * 0.48;
@@ -290,6 +352,7 @@ function draw() {
   ctx.restore();
   // seaweed (behind the fish), the rest is drawn after the fish
   drawWeed(true);
+  drawDeco();
   // bubbles
   for (const b of bubbles) {
     const g = ctx.createRadialGradient(b.x - b.r * 0.3, b.y - b.r * 0.3, 0, b.x, b.y, b.r);
@@ -303,6 +366,10 @@ function draw() {
   for (const f of fish) if (!f.dim && f !== selected) drawFish(f);
   if (selected) drawFish(selected);
   drawWeed(false);
+  for (const s of sparks) { ctx.globalAlpha = Math.max(0, s.life); ctx.fillStyle = s.c; ctx.beginPath(); ctx.arc(s.x, s.y, 2.2, 0, 6.283); ctx.fill(); } ctx.globalAlpha = 1;
+  if (game.up.auto) { // feeder on the rim
+    const x = W * 0.9, y = H * 0.02; ctx.fillStyle = "#e9f6fd"; ctx.strokeStyle = "#5a8fbf"; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.roundRect(x - 16, y, 32, 22, 4); ctx.fill(); ctx.stroke(); ctx.fillStyle = "#c8742a"; ctx.fillRect(x - 10, y + 6, 20, 8); }
   // surface: light band and lily pads
   const sg = ctx.createLinearGradient(0, 0, 0, H * 0.07); sg.addColorStop(0, "rgba(255,255,255,.75)"); sg.addColorStop(1, "rgba(255,255,255,0)");
   ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H * 0.07);
@@ -313,6 +380,24 @@ function draw() {
     ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, rr, 0.25, 6.03); ctx.closePath(); ctx.fill(); ctx.restore();
   }
 }
+
+function drawDeco() {
+  const base = H * 0.95;
+  if (game.deco.coral) for (const [px, c, s] of [[0.2, "#ff7a8a", 1], [0.25, "#ffb347", 0.75], [0.66, "#ff6fb5", 0.9], [0.7, "#9b7bff", 0.65]]) {
+    const x = px * W, h = H * 0.16 * s; ctx.strokeStyle = c; ctx.lineCap = "round"; ctx.lineWidth = Math.max(3, L * 0.12 * s);
+    const branch = (x0, y0, a, len, d) => { if (d > 3) return; const x1 = x0 + Math.cos(a) * len, y1 = y0 + Math.sin(a) * len; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); branch(x1, y1, a - 0.45, len * 0.72, d + 1); branch(x1, y1, a + 0.4, len * 0.68, d + 1); };
+    branch(x, base, -Math.PI / 2, h * 0.42, 0);
+  }
+  if (game.deco.stone) { const x = W * 0.36; const g = ctx.createRadialGradient(x - 4, base - 6, 1, x, base - 2, 14); g.addColorStop(0, "#d9e3ea"); g.addColorStop(1, "#6b7d8a"); ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(x, base - 2, 16, 9, 0, 0, 6.283); ctx.fill(); }
+  if (game.deco.chest) {
+    const x = W * 0.82, y = base - 18, open = Math.max(0, Math.sin(time * 0.8)) * 0.5;
+    ctx.fillStyle = "#8a5a2b"; ctx.strokeStyle = "#4a2e12"; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(x - 22, y, 44, 22, 3); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#e0b040"; ctx.fillRect(x - 3, y + 4, 6, 8);
+    ctx.save(); ctx.translate(x - 22, y); ctx.rotate(-open); ctx.fillStyle = "#9b6a35"; ctx.beginPath(); ctx.roundRect(0, -10, 44, 11, [6, 6, 1, 1]); ctx.fill(); ctx.stroke(); ctx.restore();
+    if (open > 0.3) { ctx.fillStyle = "rgba(255,230,120,.7)"; ctx.beginPath(); ctx.arc(x, y + 2, 6, 0, 6.283); ctx.fill(); }
+  }
+}
+function burst(x, y, c) { for (let i = 0; i < 14; i++) { const a = Math.random() * 6.28, v = 20 + Math.random() * 50; sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0.9, c }); } }
 
 function drawWeed(back) {
   for (const k of kelp) {
@@ -350,24 +435,16 @@ canvas.addEventListener("pointermove", (e) => {
 });
 canvas.addEventListener("pointerleave", () => (tip.hidden = true));
 canvas.addEventListener("click", (e) => {
-  const [x, y] = local(e), f = pick(x, y, Math.max(26, L * 0.6));
-  if (f) select(f); else if (selected) unselect();
+  const [x, y] = local(e), f = pick(x, y, Math.max(18, L * 0.42));
+  if (f) select(f); else if (y < H * 0.8) dropFood(x, Math.max(y, H * 0.06)); else if (selected) unselect();
 });
 
 function select(f) {
-  selected = f; tip.hidden = true; sound.whoosh();
-  const p = f.p, s = SEC[p.section], sum = (p.summary && (p.summary[lang] || p.summary.en)) || "";
-  const img = p.poster ? `<img class="thumb" src="${p.poster.images[0].thumb}" alt="">` : `<div class="thumb none" style="background:linear-gradient(180deg,${s.color}88,${s.color})">${esc(p.code)}</div>`;
-  card.innerHTML = `<div class="pane"><div class="pane-title"><span class="orb" style="--c:${s.color}"></span>${esc(p.code)} ${FLAG[p.country]}
-    <span class="sub">${esc(f.kind === "betta" ? t.aqBettaShort : t.aqKoiShort)}</span><button class="xbtn" type="button" aria-label="Close">✕</button></div>
-    <div class="pane-body">${img}<div><h3 id="fish-title">${esc(p.title)}</h3><p class="meta">${esc(secName(s))}<br>${esc(p.affiliation)}</p>
-    <p class="sum">${esc(sum.length > 170 ? sum.slice(0, 168) + "…" : sum)}</p>
-    <a class="btn small" href="project.html?id=${p.code}">${esc(t.openProject)}</a></div></div></div>`;
-  card.hidden = false; card.querySelector(".xbtn").onclick = unselect;
-  card.querySelector(".btn").focus({ preventScroll: true });
+  selected = f; tip.hidden = true; sound.whoosh(); sideTab("fish"); paintInfo();
+  if (matchMedia("(max-width: 900px)").matches) { mini.hidden = false; mini.textContent = `${f.p.code} · ${G.detailsBelow} ↓`; }
   if (calm) draw();
 }
-function unselect() { selected = null; card.hidden = true; if (calm) draw(); }
+function unselect() { selected = null; mini.hidden = true; paintInfo(); if (calm) draw(); }
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && selected) unselect(); });
 
 // ---------- controls ----------
@@ -394,12 +471,112 @@ chipsEl.addEventListener("click", (e) => {
 searchEl.addEventListener("input", () => { query = searchEl.value; applyFilters(); });
 
 const foodBtn = document.querySelector("[data-food]");
-foodBtn.addEventListener("click", () => {
-  const cx = W * (0.15 + Math.random() * 0.7);
-  for (let i = 0; i < 14; i++) pellets.push({ x: cx + (Math.random() - 0.5) * W * 0.25, y: H * 0.05 + Math.random() * 10, vy: 0, ph: Math.random() * 6, life: 2.5 });
-  sound.chime();
-});
-if (calm) foodBtn.disabled = true;
+foodBtn.querySelector("span").textContent = G.feedAll;
+if (calm) foodBtn.disabled = true; // still fish cannot chase food; "Feed this fish" feeds directly instead
+foodBtn.addEventListener("click", () => { for (let i = 0; i < 5; i++) if (!dropFood(W * (0.15 + Math.random() * 0.7), H * (0.06 + Math.random() * 0.2), true)) break; });
+
+// ---------- feeding, growth, unlocks ----------
+const toastEl = document.querySelector(".aq-toast"), mini = document.querySelector(".aq-mini");
+mini.addEventListener("click", () => document.querySelector(".aq-side").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }));
+let toastT = 0;
+function toast(msg) { toastEl.textContent = msg; toastEl.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => (toastEl.hidden = true), 2600); }
+function dropFood(x, y, quiet) {
+  if (calm) return false;
+  refill();
+  if (game.food <= 0) { if (!quiet) toast(G.noFood(Math.ceil((refillMs() - (Date.now() - game.t)) / 1000))); return false; }
+  if (game.food >= cap()) game.t = Date.now();
+  game.food--; save();
+  pellets.push({ x, y, vy: 0, ph: Math.random() * 6, life: 2.5, xp: bite() });
+  if (!quiet) sound.click();
+  paintGame(); return true;
+}
+function albumSet() { const s = new Set(); for (const c in game.xp) if (lvlOf(game.xp[c]) >= 3) AN.projects[c]?.sdg.forEach((g) => s.add(g)); return s; }
+function fed(f, xp) {
+  const code = f.p.code, before = lvlOf(xpOf(code)), albumBefore = albumSet().size;
+  game.xp[code] = Math.min(LV[4], xpOf(code) + xp); game.pearls += 1;
+  const after = lvlOf(game.xp[code]);
+  if (after > before) { game.pearls += 5; burst(f.pos.x, f.pos.y, after >= 5 ? "#ffd700" : "#ffffff"); sound.chime(); toast(G.up(code, after)); if (albumSet().size > albumBefore) setTimeout(() => toast(G.unlockedSDG), 1400); }
+  save(); paintGame(); if (selected === f || sideMode === "journal") paintInfo();
+}
+const feedThis = () => { if (!selected) return; if (calm) { if (game.food > 0) { game.food--; fed(selected, bite()); } else toast(G.noFood(Math.ceil((refillMs() - (Date.now() - game.t)) / 1000))); }
+  else { const fsel = selected; if (dropFood(fsel.pos.x, Math.max(H * 0.04, fsel.pos.y - fsel.len() * 0.45))) pellets[pellets.length - 1].for = fsel; } }; // reserved for this fish
+
+// ---------- sidebar ----------
+const side = document.querySelector(".aq-side"), info = side.querySelector(".side-info"), gameEl = side.querySelector(".side-game"), sheet = side.querySelector(".up-sheet");
+let sideMode = "fish";
+side.querySelectorAll("[data-st]").forEach((b) => { b.textContent = G[b.dataset.st === "fish" ? "fishTab" : "journal"]; b.onclick = () => sideTab(b.dataset.st); });
+function sideTab(m) { sideMode = m; side.querySelectorAll("[data-st]").forEach((b) => b.setAttribute("aria-selected", b.dataset.st === m)); paintInfo(); }
+const lockBox = (need, html) => need > 0 ? `<div class="lockbox"><span class="lk">🔒</span>${esc(G.locked(need))}</div>` : html;
+function fishLink(c) { const p = data.projects.find((x) => x.code === c), s = SEC[p.section]; return `<button class="flink" type="button" data-pick="${c}"><span class="orb" style="--c:${s.color}"></span><b>${c}</b>${FLAG[p.country]}<span>${esc(p.title)}</span></button>`; }
+function paintInfo() {
+  if (sideMode === "journal") return paintJournal();
+  if (!selected) { info.innerHTML = `<div class="pick-hint"><span class="big">🐟</span><p>${esc(G.pick)}</p><p class="small">${esc(t.aqBetta)}<br>${esc(t.aqKoi)}</p></div>`; return; }
+  const f = selected, p = f.p, s = SEC[p.section], a = AN.projects[p.code], xp = xpOf(p.code), l = lvlOf(xp), next = LV[Math.min(l, 4)];
+  const sum = (p.summary && (p.summary[lang] || p.summary.en)) || "";
+  const img = p.poster ? `<img class="thumb" src="${p.poster.images[0].thumb}" alt="">` : `<div class="thumb none" style="background:linear-gradient(180deg,${s.color}88,${s.color})">${esc(p.code)}</div>`;
+  const need = (lv) => Math.max(0, LV[lv - 1] - xp);
+  info.innerHTML = `<div class="fi-head" style="--c:${s.color}"><span class="orb"></span><b>${esc(p.code)}</b>${FLAG[p.country]}<span class="kind">${esc(f.kind === "betta" ? t.aqBettaShort : t.aqKoiShort)}</span>
+      <button class="xbtn" type="button" aria-label="${esc(G.close)}">✕</button></div>
+    <div class="fi-level"><span class="lv ${l >= 5 ? "gold" : ""}">${esc(G.level(l))}</span><span class="bar"><i style="width:${l >= 5 ? 100 : Math.round((xp - LV[l - 1]) / (next - LV[l - 1]) * 100)}%"></i></span>
+      <small>${esc(l >= 5 ? G.maxed : G.xp(xp, next))}</small></div>
+    <button class="btn green small feed1" type="button">${esc(G.feedThis)}</button>
+    <div class="fi-main">${img}<div><h3 id="fish-title">${esc(p.title)}</h3><p class="meta">${esc(secName(s))}<br>${esc(p.affiliation)}</p></div></div>
+    <p class="sum">${esc(sum)}</p>
+    <a class="btn small" href="project.html?id=${p.code}">${esc(t.openProject)}</a>
+    <section class="fi-sec"><h4>${esc(G.helps)} · ${esc(G.good)}</h4>${lockBox(need(2), `<p><b>${esc(a.helps[lang] || a.helps.en)}</b></p><p>${esc(a.good[lang] || a.good.en)}</p><p class="role">${esc(G.roles[a.role])}</p>`)}</section>
+    <section class="fi-sec"><h4>${esc(G.sdgs)}</h4>${lockBox(need(3), `<ul class="sdg-list">${a.sdg.map((g, i) => `<li>${sdgImg(g)}<div><b>${g}. ${esc(sdgName(g))}</b><span lang="en">${esc(a.why[i])}</span></div></li>`).join("")}</ul>`)}</section>
+    <section class="fi-sec"><h4>${esc(G.links)}</h4>${lockBox(need(4), `${a.same.length ? `<p class="lt">${esc(G.same)}</p>${a.same.map(fishLink).join("")}` : ""}${a.works.length ? `<p class="lt">${esc(G.works)}</p>${a.works.map(fishLink).join("")}` : ""}`)}</section>
+    ${l >= 5 ? `<p class="golden">★ ${esc(G.golden)}</p>` : `<section class="fi-sec"><h4>★</h4>${lockBox(need(5), "")}</section>`}
+    <p class="ai-note" lang="en">${esc(AN.note)}</p>`;
+  info.querySelector(".xbtn").onclick = unselect;
+  info.querySelector(".feed1").onclick = feedThis;
+}
+info.addEventListener("click", (e) => { const b = e.target.closest("[data-pick]"); if (!b) return; const f = fish.find((x) => x.p.code === b.dataset.pick); if (f) { if (f.dim) { active = new Set(data.sections.map((s) => s.id)); query = ""; searchEl.value = ""; chipsEl.querySelectorAll("[data-sec]").forEach((x) => x.setAttribute("aria-pressed", "true")); applyFilters(); } select(f); info.scrollTop = 0; } });
+function paintJournal() {
+  const done = Object.values(game.xp).filter((x) => lvlOf(x) >= 3).length, album = albumSet();
+  const st = AN.stats, max = Math.max(...Object.values(st.sdg).map((v) => v.all));
+  const panel = (n, title, body) => `<section class="fi-sec"><h4>${esc(title)}</h4>${done >= n ? body : `<div class="lockbox"><span class="lk">🔒</span>${esc(G.unlockAt(n))}</div>`}</section>`;
+  const bars = Object.entries(st.sdg).filter(([, v]) => v.all).sort((a, b) => b[1].all - a[1].all).map(([g, v]) =>
+    `<div class="brow"><img src="assets/img/sdg/sdg-${String(g).padStart(2, "0")}.webp" alt="SDG ${g}" width="22" height="22"><span class="bars"><i class="th" style="width:${v.TH / max * 100}%"></i><i class="jp" style="width:${v.JP / max * 100}%"></i></span><small>${v.TH}+${v.JP}</small></div>`).join("");
+  const goals = [...new Set(Object.values(st.topic).flatMap((o) => Object.entries(o).filter(([, n]) => n).map(([g]) => +g)))].sort((a, b) => a - b);
+  const heat = `<table class="heat"><tr><th></th>${goals.map((g) => `<th><img src="assets/img/sdg/sdg-${String(g).padStart(2, "0")}.webp" alt="SDG ${g}" width="18" height="18"></th>`).join("")}</tr>${data.sections.map((s) =>
+    `<tr><th><span class="orb" style="--c:${s.color}"></span>${s.id}</th>${goals.map((g) => { const n = st.topic[s.id][g]; return `<td style="background:rgba(0,119,190,${n ? 0.12 + Math.min(1, n / 20) * 0.8 : 0})">${n || ""}</td>`; }).join("")}</tr>`).join("")}</table>`;
+  const coll = `<p class="small">${esc(G.collabNote)}</p>${AN.collab.map((c) => `<div class="pair">${fishLink(c.th)}${fishLink(c.jp)}<div class="pg">${c.sdg.map((g) => sdgImg(g, "sdg xs")).join("")}</div></div>`).join("")}`;
+  info.innerHTML = `<div class="jr-head"><b>${esc(G.insights(done))}</b><span class="bar"><i style="width:${done / 128 * 100}%"></i></span></div>
+    <section class="fi-sec"><h4>${esc(G.album)} <small>${album.size}/17</small></h4><div class="album">${Array.from({ length: 17 }, (_, i) => i + 1).map((g) =>
+      `<span class="${album.has(g) ? "on" : ""}">${sdgImg(g, "sdg")}</span>`).join("")}</div><p class="small">${esc(G.albumNote)}</p></section>
+    ${panel(5, G.chartCountry, `<div class="legend2"><span class="th">${FLAG.TH} ${esc(t.thailand)}</span><span class="jp">${FLAG.JP} ${esc(t.japan)}</span></div>${bars}`)}
+    ${panel(15, G.chartTopic, heat)}
+    ${panel(30, G.collab, coll)}
+    <p class="ai-note" lang="en">${esc(AN.note)}</p>`;
+}
+function paintGame(tick) {
+  refill();
+  const left = game.food >= cap() ? G.full : G.refillIn(Math.max(1, Math.ceil((refillMs() - (Date.now() - game.t)) / 1000)));
+  gameEl.innerHTML = `<div class="g-row"><span class="g-food" title="${esc(G.food)}">🍤 <b>${game.food}</b>/${cap()} <small>${esc(left)}</small></span><span class="g-pearl" title="${esc(G.pearls)}">⚪ <b>${game.pearls}</b></span></div>
+    <span class="g-bar"><i style="width:${game.food / cap() * 100}%"></i></span>
+    <div class="g-row"><button class="btn white small" type="button" data-up>${esc(G.upgrades)}</button><small class="g-note">${esc(G.saved)}</small></div>`;
+  gameEl.querySelector("[data-up]").onclick = openSheet;
+  if (!sheet.hidden && !tick) paintSheet();
+}
+function openSheet() { sheet.hidden = false; paintSheet(); sheet.querySelector("button")?.focus(); }
+let resetArm = false;
+function paintSheet() {
+  const row = (id, lvls, name, desc) => {
+    const lv = game.up[id], cost = lvls[lv];
+    return `<li><div><b>${esc(name)} ${lv ? `<small>Lv ${lv}</small>` : ""}</b><small>${esc(desc)}</small></div>${cost == null ? `<span class="own">${esc(G.max)}</span>` : `<button class="btn small ${game.pearls >= cost ? "green" : "white"}" type="button" data-buy="${id}" ${game.pearls >= cost ? "" : "disabled"}>⚪ ${cost}</button>`}</li>`;
+  };
+  const deco = (id, name, desc) => `<li><div><b>${esc(name)}</b><small>${esc(desc)}</small></div>${game.deco[id] ? `<span class="own">${esc(G.owned)}</span>` : `<button class="btn small ${game.pearls >= DECO[id] ? "green" : "white"}" type="button" data-deco="${id}" ${game.pearls >= DECO[id] ? "" : "disabled"}>⚪ ${DECO[id]}</button>`}</li>`;
+  sheet.innerHTML = `<div class="pane-title aqua">${esc(G.upgrades)} <span class="sub" style="color:#fff">⚪ ${game.pearls}</span><button class="xbtn" type="button" aria-label="${esc(G.close)}">✕</button></div>
+    <ul class="ups">${row("cap", UP.cap, G.capUp, G.capD)}${row("refill", UP.refill, G.refillUp, G.refillD)}${row("rich", UP.rich, G.richUp, G.richD)}${row("auto", UP.auto, G.autoUp, G.autoD)}
+      ${deco("coral", G.coral, G.coralD)}${deco("stone", G.stone, G.stoneD)}${deco("chest", G.chest, G.chestD)}</ul>
+    <button class="btn white small reset" type="button">${esc(resetArm ? G.resetSure : G.reset)}</button>`;
+  sheet.querySelector(".xbtn").onclick = () => { sheet.hidden = true; resetArm = false; };
+  sheet.querySelectorAll("[data-buy]").forEach((b) => (b.onclick = () => { const id = b.dataset.buy, c = UP[id][game.up[id]]; if (game.pearls < c) return; refill(); game.pearls -= c; game.up[id]++; sound.chime(); save(); paintGame(); }));
+  sheet.querySelectorAll("[data-deco]").forEach((b) => (b.onclick = () => { const id = b.dataset.deco; if (game.pearls < DECO[id]) return; game.pearls -= DECO[id]; game.deco[id] = true; sound.chime(); save(); paintGame(); if (calm) draw(); }));
+  sheet.querySelector(".reset").onclick = () => { if (!resetArm) { resetArm = true; paintSheet(); return; } resetArm = false; game = fresh(); saveNow(); sheet.hidden = true; paintGame(); paintInfo(); if (calm) draw(); };
+}
+setInterval(() => paintGame(true), 1000); // live food timer; the upgrade list only redraws after a purchase
 
 const listBtn = document.querySelector("[data-list]");
 listBtn.addEventListener("click", () => {
@@ -420,6 +597,8 @@ function renderList() {
 resize();
 if (!lowfx) caustic = makeCaustic();
 applyFilters();
+paintInfo(); paintGame();
+if (new URLSearchParams(location.search).has("debug")) window.__aq = { fish, select, game: () => game }; // used by automated tests
 new ResizeObserver(() => { resize(); if (calm || !running) draw(); }).observe(tankEl);
 if (calm) { for (let i = 0; i < 60; i++) step(1 / 30); draw(); } // settle the fish once, then hold still
 else start();
