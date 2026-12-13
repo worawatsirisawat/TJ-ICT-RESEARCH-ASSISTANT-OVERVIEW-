@@ -5,7 +5,7 @@
 // then asks Typhoon to answer from those projects only.
 // Secrets/bindings (set in the Cloudflare dashboard, never in code):
 //   TYPHOON_API_KEY (secret), AIDA_KV (KV namespace)
-// Optional vars: TYPHOON_URL, TYPHOON_MODEL, DAILY_PER_DEVICE (10), DAILY_PER_IP (300), DAILY_GLOBAL (1000)
+// Optional vars: TYPHOON_URL, TYPHOON_MODEL, DAILY_PER_DEVICE (20), DAILY_PER_IP (300), DAILY_GLOBAL (1000)
 
 import { buildIndex, search } from "../_lib/search.js";
 
@@ -83,7 +83,7 @@ async function bump(env, day, device, ip, c) {
 // ---------- handlers ----------
 export async function onRequestGet({ request, env }) {
   const device = new URL(request.url).searchParams.get("d");
-  const limit = num(env.DAILY_PER_DEVICE, 10);
+  const limit = num(env.DAILY_PER_DEVICE, 20);
   if (!okDevice(device) || !env.AIDA_KV) return json({ left: limit, limit });
   const ip = request.headers.get("cf-connecting-ip") || "local";
   const c = await counts(env, bangkokDay(), device, ip);
@@ -100,7 +100,7 @@ export async function onRequestPost({ request, env }) {
   const lang = ["en", "th", "ja"].includes(body.lang) ? body.lang : "en";
   if (!okDevice(device) || !q) return json({ error: "bad_request" }, 400);
 
-  const limit = num(env.DAILY_PER_DEVICE, 10);
+  const limit = num(env.DAILY_PER_DEVICE, 20);
   const day = bangkokDay(), ip = request.headers.get("cf-connecting-ip") || "local";
   const c = await counts(env, day, device, ip);
   if (c.d >= limit) return json({ error: "device_limit", left: 0, limit }, 429);

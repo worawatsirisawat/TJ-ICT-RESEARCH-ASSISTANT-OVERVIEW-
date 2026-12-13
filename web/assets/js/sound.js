@@ -1,9 +1,9 @@
 // Optional sound, made entirely in the browser with Web Audio (no audio files).
-// Muted by default. Nothing plays until the visitor turns a sound on with a click.
+// On by default, but browsers only allow sound after the visitor first taps or presses a key, so it starts then.
 // Ambient: soft water, breeze, occasional birds and droplets, a quiet pad.
 // Interface: glass tick on clicks, a two-note chime for windows and answers.
 const KEY = "tjsif-sound";
-const DEF = { amb: false, ambVol: 0.5, ui: false, uiVol: 0.5 };
+const DEF = { amb: true, ambVol: 0.5, ui: true, uiVol: 0.5 }; // on by default; browsers still wait for the first tap or key press
 export const prefs = (() => { try { return { ...DEF, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { return { ...DEF }; } })();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch {} };
 
@@ -91,7 +91,8 @@ export const ambientPlaying = () => !!ambNodes;
 
 // Browsers only allow audio after a user gesture: if the visitor left ambient on, resume at their first click.
 if (prefs.amb) {
-  const resume = () => { removeEventListener("pointerdown", resume, true); removeEventListener("keydown", resume, true); startAmbient(); emit(); };
+  const resume = (e) => { if (e.target?.closest?.("[data-amb]")) return; // the play button handles itself
+    removeEventListener("pointerdown", resume, true); removeEventListener("keydown", resume, true); if (prefs.amb) startAmbient(); emit(); };
   addEventListener("pointerdown", resume, true); addEventListener("keydown", resume, true);
 }
 // Glass tick on links and buttons (when interface sounds are on).

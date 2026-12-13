@@ -40,8 +40,7 @@ searchEl.placeholder = t.aqSearch;
 // ---------- tank size ----------
 let W = 0, H = 0, DPR = 1, L = 40, bg = null, caustic = null;
 function resize() {
-  const r = tankEl.getBoundingClientRect();
-  W = Math.max(300, r.width); H = Math.max(320, r.height);
+  W = Math.max(300, tankEl.clientWidth); H = Math.max(320, tankEl.clientHeight);
   DPR = Math.min(window.devicePixelRatio || 1, lowfx ? 1 : 1.75);
   canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
   canvas.style.width = W + "px"; canvas.style.height = H + "px";
@@ -50,32 +49,25 @@ function resize() {
   fish.forEach((f) => f.setHome());
 }
 
-// static background: water gradient, distant light, sand and pebbles
+// static background: the underwater seabed photo, brightened toward the surface, plus a glass reflection
+const loadImg = (src) => new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+const [seabed, algaRound, algaGrape] = await Promise.all([
+  loadImg(`assets/img/bg/seabed-${innerWidth > 800 ? 1280 : 720}.webp`), loadImg("assets/img/bg/alga-round.webp"), loadImg("assets/img/bg/alga-grape.webp")]);
 function paintBackground() {
   const c = document.createElement("canvas"); c.width = canvas.width; c.height = canvas.height;
   const g = c.getContext("2d"); g.scale(DPR, DPR);
-  const wg = g.createLinearGradient(0, 0, 0, H);
-  wg.addColorStop(0, "#bff6ff"); wg.addColorStop(0.12, "#5fd0f2"); wg.addColorStop(0.55, "#1597d6"); wg.addColorStop(1, "#0a5f9c");
-  g.fillStyle = wg; g.fillRect(0, 0, W, H);
+  if (seabed) { // cover, keeping the sand at the bottom
+    const s = Math.max(W / seabed.width, H / seabed.height), w = seabed.width * s, h = seabed.height * s;
+    g.drawImage(seabed, (W - w) / 2, H - h, w, h);
+  } else { g.fillStyle = "#1597d6"; g.fillRect(0, 0, W, H); }
+  // Aero colouring: clear bright water near the surface, cooler blue in the middle, sand left natural
+  const tint = g.createLinearGradient(0, 0, 0, H);
+  tint.addColorStop(0, "rgba(150,235,255,.55)"); tint.addColorStop(0.35, "rgba(40,170,235,.35)"); tint.addColorStop(0.7, "rgba(20,140,210,.12)"); tint.addColorStop(1, "rgba(255,240,210,.05)");
+  g.fillStyle = tint; g.fillRect(0, 0, W, H);
   const glow = g.createRadialGradient(W * 0.22, -H * 0.1, 10, W * 0.22, -H * 0.1, H * 0.9);
-  glow.addColorStop(0, "rgba(255,255,235,.55)"); glow.addColorStop(1, "rgba(255,255,255,0)");
+  glow.addColorStop(0, "rgba(255,255,235,.5)"); glow.addColorStop(1, "rgba(255,255,255,0)");
   g.fillStyle = glow; g.fillRect(0, 0, W, H);
-  // far plants silhouette
-  g.fillStyle = "rgba(10,90,120,.25)";
-  for (let i = 0; i < 26; i++) { const x = (i / 26) * W + hash("p" + i) * 30, h = H * (0.12 + hash("q" + i) * 0.22);
-    g.beginPath(); g.moveTo(x - 8, H); g.quadraticCurveTo(x + 10, H - h * 0.6, x, H - h); g.quadraticCurveTo(x + 4, H - h * 0.5, x + 10, H); g.fill(); }
-  // sand
-  const sy = H * 0.87;
-  const sg = g.createLinearGradient(0, sy - 10, 0, H); sg.addColorStop(0, "#f6ebc8"); sg.addColorStop(1, "#d6bd86");
-  g.fillStyle = sg; g.beginPath(); g.moveTo(0, sy);
-  for (let x = 0; x <= W; x += 40) g.quadraticCurveTo(x + 20, sy + Math.sin(x * 0.013) * 9 - 6, x + 40, sy + Math.sin((x + 40) * 0.011) * 7);
-  g.lineTo(W, H); g.lineTo(0, H); g.closePath(); g.fill();
-  let sd = 12345; const rr = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
-  for (let i = 0; i < 70; i++) { const x = rr() * W, y = sy + 10 + rr() * (H - sy - 14), r = 2 + rr() * 5;
-    const pg = g.createRadialGradient(x - r / 3, y - r / 3, 0, x, y, r); pg.addColorStop(0, "#fff"); pg.addColorStop(0.4, ["#c9b48a", "#a8c2c9", "#e0c8a8", "#9fb59b"][i % 4]); pg.addColorStop(1, "#a08a64");
-    g.fillStyle = pg; g.beginPath(); g.ellipse(x, y, r * 1.3, r, 0, 0, 6.283); g.fill(); }
-  // glass reflection on the front pane
-  const rg = g.createLinearGradient(0, 0, W, H); rg.addColorStop(0, "rgba(255,255,255,.18)"); rg.addColorStop(0.25, "rgba(255,255,255,0)"); rg.addColorStop(0.7, "rgba(255,255,255,0)"); rg.addColorStop(0.72, "rgba(255,255,255,.08)"); rg.addColorStop(0.78, "rgba(255,255,255,0)");
+  const rg = g.createLinearGradient(0, 0, W, H); rg.addColorStop(0, "rgba(255,255,255,.16)"); rg.addColorStop(0.25, "rgba(255,255,255,0)"); rg.addColorStop(0.7, "rgba(255,255,255,0)"); rg.addColorStop(0.72, "rgba(255,255,255,.07)"); rg.addColorStop(0.78, "rgba(255,255,255,0)");
   g.fillStyle = rg; g.fillRect(0, 0, W, H);
   return c;
 }
@@ -126,7 +118,8 @@ const related = new Map(data.projects.map((p) => [p.code, new Set(p.related || [
 // ---------- state ----------
 const pellets = [], bubbles = [];
 let selected = null, hovered = null, active = new Set(data.sections.map((s) => s.id)), query = "";
-const kelp = Array.from({ length: 9 }, (_, i) => ({ x: (0.04 + i * 0.12 + hash("k" + i) * 0.05), h: 0.25 + hash("kh" + i) * 0.3, ph: hash("kp" + i) * 6 }));
+const kelp = [[0.03, 0.34, 1, 0], [0.13, 0.24, 0, 1], [0.27, 0.2, 1, 1], [0.44, 0.28, 0, 0], [0.6, 0.22, 1, 0], [0.74, 0.3, 0, 1], [0.88, 0.36, 1, 1], [0.97, 0.22, 0, 0]]
+  .map(([x, h, kind, flip], i) => ({ x, h, img: kind ? algaRound : algaGrape, flip, ph: hash("kp" + i) * 6, back: i % 2 === 1 }));
 
 // ---------- simulation ----------
 function step(dt) {
@@ -295,15 +288,8 @@ function draw() {
     }
   }
   ctx.restore();
-  // kelp
-  for (const k of kelp) {
-    const x = k.x * W, h = k.h * H, base = H * 0.9;
-    ctx.strokeStyle = "rgba(40,150,70,.85)"; ctx.lineWidth = Math.max(4, L * 0.16); ctx.lineCap = "round";
-    ctx.beginPath(); ctx.moveTo(x, base);
-    const sw = Math.sin(time * 0.9 + k.ph) * L * 0.6;
-    ctx.bezierCurveTo(x + sw * 0.3, base - h * 0.35, x - sw * 0.5, base - h * 0.7, x + sw, base - h); ctx.stroke();
-    ctx.strokeStyle = "rgba(170,240,140,.5)"; ctx.lineWidth = Math.max(1.5, L * 0.05); ctx.stroke();
-  }
+  // seaweed (behind the fish), the rest is drawn after the fish
+  drawWeed(true);
   // bubbles
   for (const b of bubbles) {
     const g = ctx.createRadialGradient(b.x - b.r * 0.3, b.y - b.r * 0.3, 0, b.x, b.y, b.r);
@@ -316,6 +302,7 @@ function draw() {
   for (const f of fish) if (f.dim) drawFish(f);
   for (const f of fish) if (!f.dim && f !== selected) drawFish(f);
   if (selected) drawFish(selected);
+  drawWeed(false);
   // surface: light band and lily pads
   const sg = ctx.createLinearGradient(0, 0, 0, H * 0.07); sg.addColorStop(0, "rgba(255,255,255,.75)"); sg.addColorStop(1, "rgba(255,255,255,0)");
   ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H * 0.07);
@@ -324,6 +311,15 @@ function draw() {
     ctx.save(); ctx.translate(x, y); ctx.scale(1, 0.3); ctx.rotate(rot + Math.sin(time * 0.2) * 0.05);
     const g = ctx.createRadialGradient(-rr * 0.3, -rr * 0.3, 0, 0, 0, rr); g.addColorStop(0, "#c9f59a"); g.addColorStop(0.6, "#4fbf4a"); g.addColorStop(1, "#23873a");
     ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, rr, 0.25, 6.03); ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+}
+
+function drawWeed(back) {
+  for (const k of kelp) {
+    if (k.back !== back || !k.img) continue;
+    const h = k.h * H, w = h * (k.img.width / k.img.height), x = k.x * W, base = H * 0.97, sway = Math.sin(time * 0.8 + k.ph) * 0.09;
+    ctx.save(); ctx.translate(x, base); ctx.transform(1, 0, sway, 1, 0, 0); if (k.flip) ctx.scale(-1, 1);
+    ctx.globalAlpha = back ? 0.85 : 0.95; ctx.drawImage(k.img, -w / 2, -h, w, h); ctx.restore();
   }
 }
 

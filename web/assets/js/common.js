@@ -4,6 +4,7 @@ import * as sound from "./sound.js";
 import { mountAmbient } from "./ambient.js";
 export const T = {
   en: {
+    rights: "© 2026 Mr. Worawat Sirisawat. All rights reserved. Data analysis and vibe coding by Mr. Worawat Sirisawat.",
     aquarium: "Aquarium", aqTitle: "Research Aquarium", aqLede: "Every fish is one project. Siamese fighting fish (betta) are projects from Thailand and koi are projects from Japan. The colour shows the topic, and similar projects swim together. Tap a fish to meet it.",
     aqBetta: "Betta: projects from Thailand (Thailand's national aquatic animal)", aqKoi: "Koi: projects from Japan (Japan's beloved koi)", aqBettaShort: "Betta, Thailand", aqKoiShort: "Koi, Japan",
     aqSearch: "Find a fish by title, code, student or school", aqFood: "Drop food", aqList: "List view", aqTank: "Tank view",
@@ -11,7 +12,7 @@ export const T = {
     home: "Home", statusDone: "Done", statusCount: (p, q) => `${p} projects, ${q} posters`, internet: "Internet",
     gsearch: "Search all 128 projects", searchBtn: "Search", back: "Back", forward: "Forward",
     sound: "Sound", nowPlaying: "Now playing", ambName: "Nature ambience", ambSub: "Water, breeze and birds", ambOn: "Nature sounds", uiOn: "Click sounds",
-    vol: "Volume", playAmb: "Play nature sounds", pauseAmb: "Pause nature sounds", soundNote: "Made live in your browser. Off until you turn it on.",
+    vol: "Volume", playAmb: "Play nature sounds", pauseAmb: "Pause nature sounds", soundNote: "Made live in your browser. Starts after your first tap or key press.",
     countTitle: "Fair countdown", countDays: (n) => (n === 1 ? "day to go" : "days to go"), countNow: "The fair is on now", countAfter: "Thank you for visiting TJ-SIF 2026",
     quick: "Quick links", featured: "Featured project", topics: "Topics", topicsNote: "Tap a topic to show only it on the map",
     askLede: "Not sure where to start? Ask AIDA in English, Thai or Japanese.", askOpen: "Open AIDA",
@@ -43,6 +44,7 @@ export const T = {
     notFound: "This project code was not found.", dragHint: "Drag the island to turn it", statProjects: "Projects", statPosters: "Posters", statPapers: "Full papers", footer: "Data from the TJ-SIF 2026 Abstract Book and full papers.",
   },
   th: {
+    rights: "© 2569 นายวรวรรธน์ ศิริสวัสดิ์ สงวนลิขสิทธิ์ วิเคราะห์ข้อมูลและ Vibe Coding โดย นายวรวรรธน์ ศิริสวัสดิ์",
     aquarium: "อควาเรียม", aqTitle: "อควาเรียมงานวิจัย", aqLede: "ปลาแต่ละตัวคือหนึ่งโครงงาน ปลากัดคือโครงงานจากไทย ปลาคาร์ปคือโครงงานจากญี่ปุ่น สีของปลาบอกหมวด และโครงงานที่คล้ายกันจะว่ายอยู่ด้วยกัน แตะปลาเพื่อทำความรู้จัก",
     aqBetta: "ปลากัด: โครงงานจากไทย (สัตว์น้ำประจำชาติไทย)", aqKoi: "ปลาคาร์ป (โค่ย): โครงงานจากญี่ปุ่น", aqBettaShort: "ปลากัด ไทย", aqKoiShort: "ปลาคาร์ป ญี่ปุ่น",
     aqSearch: "หาปลาจากชื่อเรื่อง รหัส นักเรียน หรือโรงเรียน", aqFood: "โปรยอาหาร", aqList: "ดูแบบรายการ", aqTank: "ดูแบบตู้ปลา",
@@ -50,7 +52,7 @@ export const T = {
     home: "หน้าแรก", statusDone: "เสร็จสิ้น", statusCount: (p, q) => `${p} โครงงาน โปสเตอร์ ${q} เรื่อง`, internet: "อินเทอร์เน็ต",
     gsearch: "ค้นหาจากทั้ง 128 โครงงาน", searchBtn: "ค้นหา", back: "ย้อนกลับ", forward: "ไปข้างหน้า",
     sound: "เสียง", nowPlaying: "กำลังเล่น", ambName: "เสียงธรรมชาติ", ambSub: "สายน้ำ สายลม และนกร้อง", ambOn: "เสียงธรรมชาติ", uiOn: "เสียงคลิก",
-    vol: "ระดับเสียง", playAmb: "เล่นเสียงธรรมชาติ", pauseAmb: "หยุดเสียงธรรมชาติ", soundNote: "สร้างเสียงสดในเบราว์เซอร์ ปิดไว้จนกว่าจะกดเปิด",
+    vol: "ระดับเสียง", playAmb: "เล่นเสียงธรรมชาติ", pauseAmb: "หยุดเสียงธรรมชาติ", soundNote: "สร้างเสียงสดในเบราว์เซอร์ เริ่มเล่นหลังแตะหรือกดปุ่มครั้งแรก",
     countTitle: "นับถอยหลังวันงาน", countDays: () => "วันก่อนเริ่มงาน", countNow: "งานกำลังจัดอยู่ตอนนี้", countAfter: "ขอบคุณที่มาร่วมงาน TJ-SIF 2026",
     quick: "ลิงก์ด่วน", featured: "โครงงานแนะนำ", topics: "หมวดโครงงาน", topicsNote: "แตะหมวดเพื่อแสดงเฉพาะหมวดนั้นบนแผนที่",
     askLede: "ไม่รู้จะเริ่มตรงไหน? ถาม AIDA ได้ทั้งภาษาไทย อังกฤษ และญี่ปุ่น", askOpen: "เปิด AIDA",
@@ -82,6 +84,7 @@ export const T = {
     notFound: "ไม่พบรหัสโครงงานนี้", dragHint: "ลากเกาะเพื่อหมุนดู", statProjects: "โครงงาน", statPosters: "โปสเตอร์", statPapers: "Full paper", footer: "ข้อมูลจากเล่ม Abstract และ Full paper ของงาน TJ-SIF 2026",
   },
   ja: {
+    rights: "© 2026 Worawat Sirisawat（ワラワット・シリサワット）. All rights reserved. データ分析・バイブコーディング：Worawat Sirisawat",
     aquarium: "水族館", aqTitle: "研究アクアリウム", aqLede: "魚1匹が1つの研究です。ベタ（タイの国の水生動物）はタイの研究、錦鯉は日本の研究。色は分野を表し、似た研究どうしは一緒に泳ぎます。魚をタップすると紹介が開きます。",
     aqBetta: "ベタ：タイの研究（タイの国の水生動物）", aqKoi: "錦鯉：日本の研究（日本で愛される鯉）", aqBettaShort: "ベタ・タイ", aqKoiShort: "錦鯉・日本",
     aqSearch: "タイトル・番号・生徒・学校で魚を探す", aqFood: "えさをまく", aqList: "リスト表示", aqTank: "水槽表示",
@@ -89,7 +92,7 @@ export const T = {
     home: "ホーム", statusDone: "完了", statusCount: (p, q) => `研究${p}件、ポスター${q}件`, internet: "インターネット",
     gsearch: "128件の研究をすべて検索", searchBtn: "検索", back: "戻る", forward: "進む",
     sound: "サウンド", nowPlaying: "再生中", ambName: "自然の音", ambSub: "水、そよ風、鳥のさえずり", ambOn: "自然の音", uiOn: "クリック音",
-    vol: "音量", playAmb: "自然の音を再生", pauseAmb: "自然の音を停止", soundNote: "ブラウザ内でその場で生成。オンにするまで鳴りません。",
+    vol: "音量", playAmb: "自然の音を再生", pauseAmb: "自然の音を停止", soundNote: "ブラウザ内でその場で生成。最初のタップかキー操作で鳴り始めます。",
     countTitle: "開催までのカウントダウン", countDays: () => "日後に開幕", countNow: "ただいま開催中", countAfter: "TJ-SIF 2026へのご来場ありがとうございました",
     quick: "クイックリンク", featured: "注目の研究", topics: "分野", topicsNote: "分野をタップするとマップにその分野だけ表示",
     askLede: "どこから見ればいいか迷ったら、AIDAに日本語・英語・タイ語で質問できます。", askOpen: "AIDAを開く",
@@ -224,7 +227,7 @@ export function frame(current, { bg = "water", crumb = "", wide = false } = {}) 
   const vp = desk.querySelector(".viewport");
   main.id = "main"; vp.prepend(main);
   const foot = document.createElement("footer"); foot.className = "pagefoot";
-  foot.innerHTML = `<span>${esc(t.footer)} ${esc(t.credits)}</span><span>Thailand–Japan Student ICT Fair 2026, PCSHS Buriram</span>`;
+  foot.innerHTML = `<span>${esc(t.footer)} ${esc(t.credits)}</span><span>${esc(t.rights)}</span>`;
   main.append(foot);
   document.body.insertAdjacentHTML("afterbegin", `<div class="desktop-bg" data-parallax="0.04" style="background-image:url('assets/img/bg/${bg === "hill" ? "hero-tree-hill-1280" : "water-sea-1280"}.webp')"></div>`);
 
@@ -261,14 +264,14 @@ function gadgets(el) {
   const amb = el.querySelector("[data-amb]"), disc = el.querySelector(".disc"), eq = el.querySelector(".eq");
   const ambVol = el.querySelector("[data-ambvol]"), ui = el.querySelector("[data-ui]"), uiVol = el.querySelector("[data-uivol]");
   const paint = () => {
-    const on = sound.prefs.amb;
+    const on = sound.ambientPlaying();
     amb.innerHTML = on ? `<svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="8" width="5" height="16" rx="1" fill="#fff"/><rect x="18" y="8" width="5" height="16" rx="1" fill="#fff"/></svg>`
       : `<svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M11 7l15 9-15 9z" fill="#fff"/></svg>`;
     amb.setAttribute("aria-pressed", on); amb.setAttribute("aria-label", on ? t.pauseAmb : t.playAmb); amb.dataset.tip = on ? t.pauseAmb : t.playAmb;
     const playing = sound.ambientPlaying(); disc.classList.toggle("on", playing); eq.classList.toggle("on", playing);
     ambVol.value = sound.prefs.ambVol; ui.checked = sound.prefs.ui; uiVol.value = sound.prefs.uiVol;
   };
-  amb.addEventListener("click", () => sound.setAmbient(!sound.prefs.amb));
+  amb.addEventListener("click", () => sound.setAmbient(!sound.ambientPlaying()));
   ambVol.addEventListener("input", () => sound.setAmbVol(+ambVol.value));
   ui.addEventListener("change", () => sound.setUi(ui.checked));
   uiVol.addEventListener("input", () => sound.setUiVol(+uiVol.value));
