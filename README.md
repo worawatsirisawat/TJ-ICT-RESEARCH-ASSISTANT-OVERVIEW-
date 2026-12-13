@@ -4,6 +4,8 @@ Website for the Thailand–Japan Student ICT Fair 2026 (21–23 December 2026, P
 It shows all 128 projects on a Thailand ⇄ Japan map, a poster gallery for each country, a page per project
 (summary in EN/TH/JP, original abstract, full paper, poster), and AIDA, a chat assistant that answers from the abstracts.
 
+Live site: https://tjsif-aida2026.pages.dev (planned school address: tjsif-aida2026.pcshsbr.ac.th)
+
 ## Folders
 - `web/`: the static site (this is the Cloudflare Pages output folder)
   - `data/projects.json`: all project data used by the pages
