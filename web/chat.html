@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Ask AIDA · TJ-SIF 2026</title>
+<meta name="theme-color" content="#7fd0fb">
+<link rel="icon" href="assets/img/tj_logo.png">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="chat-page">
+<header data-topbar></header>
+<main class="wrap chat-wrap">
+  <div class="aero-window chat-window">
+    <div class="titlebar"><span class="tb-icon"><img src="assets/img/tj_logo.png" alt=""></span><h1 class="tb-title" data-t="aidaTitle"></h1>
+      <button type="button" class="tb-new" data-new></button>
+      <span class="tb-btns" aria-hidden="true"><i></i><i></i><i class="x"></i></span></div>
+    <div class="chat-body">
+      <p class="chat-lede" data-t="aidaLede"></p>
+      <ol class="log" aria-live="polite"></ol>
+      <div class="starters"><p data-t="aidaTry"></p><div class="starter-row"></div></div>
+    </div>
+    <form class="composer" autocomplete="off">
+      <label class="sr-only" for="q" data-t="aidaPlaceholder"></label>
+      <textarea id="q" rows="1" maxlength="500" enterkeyhint="send"></textarea>
+      <button class="btn send" type="submit"><span data-t="aidaSend"></span></button>
+    </form>
+    <div class="chat-foot"><span class="left" aria-live="polite"></span><span class="note" data-t="aidaNote"></span></div>
+  </div>
+</main>
+<script type="module" src="assets/js/chat.js"></script>
+</body>
+</html>

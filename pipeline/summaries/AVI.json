@@ -1,0 +1,192 @@
+{
+ "AVI-01": {
+  "en": "A prototype app that helps small Thai farmers see fair prices and trade directly with retailers, instead of relying on middlemen. Thai students and teachers will test it, and their feedback will shape the next version.",
+  "th": "ต้นแบบแอปที่ช่วยให้เกษตรกรรายย่อยในไทยเห็นราคาที่เป็นธรรมและซื้อขายกับร้านค้าปลีกได้โดยตรงโดยไม่ต้องพึ่งพ่อค้าคนกลาง นักเรียนและครูไทยจะทดลองใช้ และนำความคิดเห็นมาปรับปรุงต่อ",
+  "ja": "タイの小規模農家が公正な価格を把握し、仲買人に頼らず小売店と直接取引できるよう支援するアプリの試作です。タイの生徒と教員が試用し、その意見をもとに改良します。"
+ },
+ "AVI-02": {
+  "en": "A program that analyses the frequency and characteristics of cough sounds in real time and immediately shows a preliminary risk estimate for respiratory diseases, as a convenient everyday screening aid.",
+  "th": "โปรแกรมวิเคราะห์ความถี่และลักษณะของเสียงไอแบบเรียลไทม์ แล้วแสดงผลประเมินความเสี่ยงโรคทางเดินหายใจเบื้องต้นทันที เพื่อเป็นเครื่องมือคัดกรองที่สะดวกในชีวิตประจำวัน",
+  "ja": "咳の音の周波数と特徴をリアルタイムで解析し、呼吸器疾患の予備的なリスク評価をすぐに表示するプログラムで、日常の手軽なスクリーニングを目指しています。"
+ },
+ "AVI-03": {
+  "en": "An AI system that picks high-quality sterile male oriental fruit flies for the Sterile Insect Technique by combining behaviour (flight, walking speed, reaction time) with body measurements. YOLOv8 reads the images and video, XGBoost makes the decision, and SHAP explains it.",
+  "th": "ระบบ AI คัดเลือกแมลงวันผลไม้ตัวผู้เป็นหมันคุณภาพสูงสำหรับเทคนิคปล่อยแมลงเป็นหมัน (SIT) โดยรวมข้อมูลพฤติกรรม (การบิน ความเร็วเดิน เวลาตอบสนอง) กับลักษณะทางกายภาพ ใช้ YOLOv8 วิเคราะห์ภาพและวิดีโอ XGBoost ตัดสิน และ SHAP อธิบายผล",
+  "ja": "不妊虫放飼法（SIT）のために、飛翔能力・歩行速度・反応時間などの行動特徴と体の特徴を組み合わせて、質の高い不妊オスのミカンコミバエを選ぶAIシステムです。YOLOv8で画像・動画を解析し、XGBoostで判定、SHAPで根拠を説明します。"
+ },
+ "AVI-04": {
+  "en": "A convolutional neural network trained on a public, anonymised image dataset to classify ischemic-stroke-related brain images, reaching 92% accuracy. It is meant as a supporting research tool, not a replacement for a doctor's diagnosis.",
+  "th": "โครงข่ายประสาทเทียมแบบคอนโวลูชัน (CNN) ที่ฝึกด้วยชุดภาพทางการแพทย์สาธารณะซึ่งปกปิดตัวตนแล้ว เพื่อจำแนกภาพที่เกี่ยวกับโรคหลอดเลือดสมองตีบ ได้ความแม่นยำ 92% ใช้เป็นเครื่องมือสนับสนุน ไม่ได้ทดแทนการวินิจฉัยของแพทย์",
+  "ja": "公開・匿名化された医用画像データで学習したCNNにより、虚血性脳卒中に関連する画像を分類し、精度92%を達成しました。医師の診断に代わるものではなく、補助ツールとして位置づけています。"
+ },
+ "AVI-05": {
+  "en": "A simulated swarm of scout and firefighting drones that learns to fight wildfires with centralised multi-agent reinforcement learning (MADDPG) in Webots, plus a live web dashboard showing heatmaps of the fire.",
+  "th": "ฝูงโดรนจำลองทั้งโดรนสำรวจและโดรนดับไฟ ที่เรียนรู้การดับไฟป่าด้วยการเรียนรู้แบบเสริมกำลังหลายเอเจนต์แบบรวมศูนย์ (MADDPG) ใน Webots พร้อมแดชบอร์ดเว็บแสดงแผนที่ความร้อนของไฟแบบเรียลไทม์",
+  "ja": "偵察用と消火用のドローン群が、Webots上で集中型マルチエージェント強化学習（MADDPG）により山火事の消火を学習するシステムです。火災のヒートマップをリアルタイムで表示するWebダッシュボードも備えています。"
+ },
+ "AVI-06": {
+  "en": "Persona chatbots often give replies that are too long or ask several questions at once. This study uses two \"meta-prompt\" AIs to rewrite the chatbot's instructions, which raised the naturalness score from 3/5 to 5/5.",
+  "th": "แชตบอตที่มีบุคลิกมักตอบยาวเกินไปหรือถามหลายคำถามพร้อมกัน งานนี้ใช้ AI แบบเมตาพรอมต์สองตัวช่วยเขียนคำสั่งของแชตบอตใหม่ ทำให้คะแนนความเป็นธรรมชาติเพิ่มจาก 3/5 เป็น 5/5",
+  "ja": "ペルソナ型の対話AIは、返答が長すぎたり一度に複数の質問をしたりしがちです。本研究では2つのメタプロンプトAIで指示文を改善し、自然さの評価を3/5から5/5に高めました。"
+ },
+ "AVI-07": {
+  "en": "Using grapes as a test fruit, this study checks whether ordinary smartphone photos taken under fixed lighting, background and angle, combined with AI, can estimate sweetness and ripeness that cannot be seen from the outside.",
+  "th": "ใช้องุ่นเป็นผลไม้ทดลอง ศึกษาว่าภาพถ่ายจากสมาร์ตโฟนที่ควบคุมแสง พื้นหลัง และมุมกล้อง ร่วมกับ AI จะประเมินความหวานและความสุกที่มองจากภายนอกไม่เห็นได้หรือไม่",
+  "ja": "ブドウを対象に、照明・背景・角度を統一してスマートフォンで撮影した画像とAIを組み合わせ、外見からは分からない糖度や熟度を推定できるかを調べました。"
+ },
+ "AVI-08": {
+  "en": "A browser-based hospital kiosk that supports two-way communication between Thai Sign Language users and staff through a six-step service visit. MediaPipe tracks hands, body and face, and signs are matched to reference videos with Dynamic Time Warping and confirmed by the user.",
+  "th": "ตู้บริการสุขภาพบนเบราว์เซอร์ที่ช่วยการสื่อสารสองทางระหว่างผู้ใช้ภาษามือไทยกับเจ้าหน้าที่ตลอด 6 ขั้นตอนการรับบริการ ใช้ MediaPipe ติดตามมือ ร่างกาย และใบหน้า แล้วเทียบท่ามือกับวิดีโออ้างอิงด้วย Dynamic Time Warping ก่อนให้ผู้ใช้ยืนยัน",
+  "ja": "タイ手話の利用者と医療スタッフの双方向コミュニケーションを、受付から会計までの6段階で支援するブラウザ型キオスクです。MediaPipeで手・体・顔を追跡し、動的時間伸縮法で参照動画と照合して、利用者が確認する方式です。"
+ },
+ "AVI-09": {
+  "en": "A 20% Manuka honey coating kept tomatoes fresher for six days (only 1.6% weight loss at 25°C), and a smartphone AI model made with Google Teachable Machine sorted tomato freshness into three levels with 98.15% accuracy.",
+  "th": "การเคลือบมะเขือเทศด้วยน้ำผึ้งมานูก้า 20% ช่วยให้สดนานขึ้นตลอด 6 วัน (น้ำหนักลดเพียง 1.6% ที่ 25°C) และโมเดล AI บนมือถือที่สร้างด้วย Google Teachable Machine แยกระดับความสดได้ 3 ระดับ แม่นยำ 98.15%",
+  "ja": "20%のマヌカハニーでトマトをコーティングすると6日間鮮度が保たれ（25℃で重量減少わずか1.6%）、Google Teachable Machineで作ったスマホAIは鮮度を3段階に98.15%の精度で分類しました。"
+ },
+ "AVI-10": {
+  "en": "C-TRACE is an explainable Transformer that reads ECG signals during ongoing chest compressions to tell shockable from non-shockable heart rhythms, while also assessing CPR quality, to support future defibrillators.",
+  "th": "C-TRACE เป็นโมเดล Transformer ที่อธิบายผลได้ อ่านสัญญาณคลื่นไฟฟ้าหัวใจระหว่างการกดหน้าอกต่อเนื่อง เพื่อแยกจังหวะหัวใจที่ควรช็อกไฟฟ้ากับที่ไม่ควร และประเมินคุณภาพการทำ CPR ไปพร้อมกัน เพื่อสนับสนุนเครื่อง AED ในอนาคต",
+  "ja": "C-TRACEは、胸骨圧迫を続けている間の心電図から除細動が必要な波形かどうかを判定し、同時にCPRの質も評価する説明可能なTransformerで、将来のAEDへの応用を目指しています。"
+ },
+ "AVI-11": {
+  "en": "Four participants read the same sentences into a smartphone at different distances. Voice input accuracy tended to drop as the speaker moved farther away; speaking speed will be tested next.",
+  "th": "ผู้เข้าร่วม 4 คนอ่านประโยคเดียวกันใส่สมาร์ตโฟนที่ระยะต่างกัน พบว่าความแม่นยำของการพิมพ์ด้วยเสียงมีแนวโน้มลดลงเมื่อผู้พูดอยู่ห่างขึ้น ขั้นต่อไปจะทดสอบผลของความเร็วในการพูด",
+  "ja": "4人の参加者が同じ文をスマートフォンからの距離を変えて読み上げたところ、距離が離れるほど音声入力の精度が下がる傾向が見られました。今後は話す速さの影響を調べます。"
+ },
+ "AVI-12": {
+  "en": "A website that uses a CNN trained on the ISIC skin cancer dataset to estimate melanoma risk from a skin photo. It is a preliminary screening and awareness tool that encourages users to see a doctor when needed.",
+  "th": "เว็บไซต์ที่ใช้ CNN ซึ่งฝึกด้วยชุดข้อมูล ISIC ประเมินความเสี่ยงมะเร็งผิวหนังเมลาโนมาจากภาพถ่ายผิวหนัง เป็นเครื่องมือคัดกรองเบื้องต้นและให้ความรู้ และแนะนำให้พบแพทย์เมื่อจำเป็น",
+  "ja": "ISIC皮膚がんデータセットで学習したCNNを使い、皮膚の写真からメラノーマのリスクを推定するWebシステムです。予備的なスクリーニングと啓発のためのツールで、必要に応じて受診を促します。"
+ },
+ "AVI-13": {
+  "en": "An AI pipeline that watches office workers stretch through a camera, checks whether each pose is correct, and gives spoken guidance. Pose detection reached 95% accuracy and the whole system 92%.",
+  "th": "ระบบ AI ที่ดูท่ายืดเหยียดของคนทำงานออฟฟิศผ่านกล้อง ตรวจว่าแต่ละท่าถูกต้องหรือไม่ และแนะนำด้วยเสียง การตรวจจับท่าแม่นยำ 95% และทั้งระบบแม่นยำ 92%",
+  "ja": "カメラでデスクワーカーのストレッチを見て姿勢が正しいかを判定し、音声でアドバイスするAIパイプラインです。姿勢検出の精度は95%、システム全体では92%でした。"
+ },
+ "AVI-14": {
+  "en": "DeepDAI is a mobile app where anyone can upload an image, video or audio clip and use deep learning to check whether it is a deepfake or AI-generated, helping people avoid being misled online.",
+  "th": "DeepDAI เป็นแอปมือถือที่ให้ผู้ใช้อัปโหลดภาพ วิดีโอ หรือเสียง แล้วใช้การเรียนรู้เชิงลึกตรวจว่าเป็นดีปเฟกหรือสื่อที่ AI สร้างหรือไม่ ช่วยลดความเสี่ยงการถูกหลอกออนไลน์",
+  "ja": "DeepDAIは、画像・動画・音声をアップロードすると、ディープラーニングでディープフェイクやAI生成コンテンツかどうかを判定できるモバイルアプリで、ネット上でだまされるリスクを減らします。"
+ },
+ "AVI-15": {
+  "en": "Speech synthesis from very few samples: a custom phoneme set improved sounds the standard set handled poorly, such as \"ny\", \"my\" and \"ng\". The model can now create speaking voices from singing samples, though voice quality still needs work.",
+  "th": "การสังเคราะห์เสียงพูดจากตัวอย่างจำนวนน้อย ชุดหน่วยเสียงที่ออกแบบเองช่วยให้เสียงที่ชุดมาตรฐานทำได้ไม่ดี เช่น ny, my และ ng ชัดขึ้น ตอนนี้สร้างเสียงพูดจากตัวอย่างเสียงร้องเพลงได้แล้ว แต่คุณภาพน้ำเสียงยังต้องปรับปรุง",
+  "ja": "少数のサンプルからの音声合成で、独自の音素セットにより従来の音素セットで再現しにくかった「ny」「my」「ng」などの発音が改善しました。歌声から話し声を合成できるようになりましたが、声質の再現は今後の課題です。"
+ },
+ "AVI-16": {
+  "en": "Machine learning on the 3-D structure of the RpoB protein to predict which uncertain rpoB mutations cause rifampicin-resistant tuberculosis. Outputs are a feature pipeline, a prediction interface and a ranked shortlist, which still need lab validation.",
+  "th": "ใช้การเรียนรู้ของเครื่องกับโครงสร้างสามมิติของโปรตีน RpoB เพื่อทำนายว่าการกลายพันธุ์ของยีน rpoB ที่ยังไม่ชัดเจนตัวใดทำให้วัณโรคดื้อยาไรแฟมพิซิน ผลลัพธ์คือไปป์ไลน์สร้างฟีเจอร์ หน้าทำนายผล และรายการจัดลำดับ ซึ่งยังต้องยืนยันด้วยการทดลองจริง",
+  "ja": "RpoBタンパク質の立体構造の特徴を機械学習に用い、評価が未確定のrpoB変異のうちどれがリファンピシン耐性結核につながるかを予測します。特徴抽出パイプライン、予測画面、優先順位リストを作成しましたが、実験による検証が必要です。"
+ },
+ "AVI-17": {
+  "en": "StudyHost is a study assistant built on Qwen 2.5 7B with retrieval-augmented generation that follows the solution methods in the course material and cites its sources. It beat both a plain model and a generic RAG system on correctness, method conformance and citations.",
+  "th": "StudyHost เป็นผู้ช่วยเรียนที่สร้างบน Qwen 2.5 7B ร่วมกับเทคนิค RAG โดยตอบตามวิธีแก้โจทย์ในเอกสารเรียนและอ้างอิงแหล่งที่มา ได้ผลดีกว่าทั้งโมเดลเปล่าและระบบ RAG ทั่วไป ทั้งด้านความถูกต้อง การทำตามวิธี และการอ้างอิง",
+  "ja": "StudyHostは、Qwen 2.5 7BとRAGを使い、教材の解法に沿って出典を示しながら答える学習支援AIです。正答率・解法の一致・引用の妥当性のすべてで、モデル単体や一般的なRAGを上回りました。"
+ },
+ "AVI-18": {
+  "en": "A web-based decision-support tool for MRI scans that combines topological data analysis with a CNN to help distinguish bile duct cancer (cholangiocarcinoma) from other liver lesions, with heatmaps that show the high-risk areas.",
+  "th": "เครื่องมือสนับสนุนการตัดสินใจบนเว็บสำหรับภาพ MRI ที่ผสานการวิเคราะห์ข้อมูลเชิงทอพอโลยีกับ CNN เพื่อช่วยแยกมะเร็งท่อน้ำดีออกจากรอยโรคตับอื่น พร้อมแผนที่ความร้อนแสดงบริเวณเสี่ยงสูง",
+  "ja": "トポロジカルデータ解析とCNNを組み合わせ、MRI画像から胆管がんと他の肝病変の鑑別を支援するWebシステムです。高リスク部位をヒートマップで示します。"
+ },
+ "AVI-19": {
+  "en": "An AI prototype that measures lymphocytes in microscope images of lymph-node tissue to support early screening and surveillance for Nipah virus infection. It is a support tool and does not replace diagnosis by medical professionals.",
+  "th": "ต้นแบบ AI ที่วัดลักษณะเซลล์ลิมโฟไซต์จากภาพกล้องจุลทรรศน์ของเนื้อเยื่อต่อมน้ำเหลือง เพื่อช่วยคัดกรองและเฝ้าระวังการติดเชื้อไวรัสนิปาห์ เป็นเครื่องมือสนับสนุนและไม่ทดแทนการวินิจฉัยของบุคลากรทางการแพทย์",
+  "ja": "リンパ節組織の顕微鏡画像からリンパ球の特徴を測定し、ニパウイルス感染の早期スクリーニングと監視を支援するAIの試作です。医療専門家の診断に代わるものではありません。"
+ },
+ "AVI-20": {
+  "en": "VitroVision uses computer vision to measure tissue-culture plantlets through sealed glass jars, so growers can judge when they are ready to transplant without opening the jars. Segmentation was very accurate (Dice 0.98) and plant height was measured within about 1.15 cm.",
+  "th": "VitroVision ใช้คอมพิวเตอร์วิทัศน์วัดต้นอ่อนจากการเพาะเลี้ยงเนื้อเยื่อผ่านขวดแก้วที่ปิดสนิท เพื่อประเมินว่าพร้อมย้ายปลูกหรือไม่โดยไม่ต้องเปิดขวด การแยกส่วนภาพแม่นยำสูง (Dice 0.98) และวัดความสูงคลาดเคลื่อนเฉลี่ยราว 1.15 ซม.",
+  "ja": "VitroVisionは、密閉したガラス瓶越しに組織培養の幼植物をコンピュータビジョンで計測し、瓶を開けずに順化の時期を判断できるようにするシステムです。領域分割の精度は高く（Dice 0.98）、草丈の誤差は約1.15 cmでした。"
+ },
+ "AVI-21": {
+  "en": "JaiCare is a web app that analyses the emotion in what users type using a fine-tuned NLP model and replies in a way that matches their mood. Users rated it 4.21 out of 5.",
+  "th": "JaiCare เป็นเว็บแอปที่วิเคราะห์อารมณ์จากข้อความที่ผู้ใช้พิมพ์ด้วยโมเดล NLP ที่ปรับจูนแล้ว และตอบกลับให้เหมาะกับอารมณ์นั้น ผู้ใช้ให้คะแนนความพึงพอใจ 4.21 จาก 5",
+  "ja": "JaiCareは、ファインチューニングしたNLPモデルで入力文の感情を分析し、気持ちに合った返答をするWebアプリです。利用者満足度は5点中4.21でした。"
+ },
+ "AVI-22": {
+  "en": "A decision-support system for preliminary screening of risky interactions between herbal products and medicines such as anticoagulants. It is for initial risk screening only and does not replace doctors or pharmacists.",
+  "th": "ระบบสนับสนุนการตัดสินใจสำหรับคัดกรองความเสี่ยงเบื้องต้นของการใช้สมุนไพรร่วมกับยา เช่น ยาต้านการแข็งตัวของเลือด ใช้เพื่อคัดกรองความเสี่ยงเท่านั้น ไม่ทดแทนการตัดสินใจของแพทย์หรือเภสัชกร",
+  "ja": "ハーブ製品と抗凝固薬などの医薬品の相互作用リスクを予備的にスクリーニングする意思決定支援システムです。初期評価のみを目的とし、医師や薬剤師の判断に代わるものではありません。"
+ },
+ "AVI-23": {
+  "en": "GT_scan is a LINE chatbot that checks four kinds of online scams in one place: suspicious links, QR codes, risky bank accounts and fake transfer slips. Users rated its everyday usefulness 4.84 out of 5.",
+  "th": "GT_scan เป็นแชตบอต LINE ที่ตรวจภัยออนไลน์ 4 แบบในที่เดียว ได้แก่ ลิงก์น่าสงสัย คิวอาร์โค้ด บัญชีธนาคารเสี่ยง และสลิปโอนเงินปลอม ผู้ใช้ให้คะแนนประโยชน์ในชีวิตประจำวัน 4.84 จาก 5",
+  "ja": "GT_scanは、不審なURL、QRコード、危険な銀行口座、偽の振込明細の4種類のネット詐欺をまとめてチェックできるLINEチャットボットです。日常での有用性は5点中4.84と評価されました。"
+ },
+ "AVI-24": {
+  "en": "SEIZALERT is a wrist-worn device that records 3-D movement and other signals to detect seizures and describe their characteristics, giving doctors objective information to track treatment. Physicians, caregivers and patients rated its usability and satisfaction at 92.50% on average.",
+  "th": "SEIZALERT เป็นอุปกรณ์สวมข้อมือที่บันทึกการเคลื่อนไหวสามมิติและสัญญาณอื่น เพื่อตรวจจับอาการชักและบอกลักษณะของอาการ ให้แพทย์มีข้อมูลเชิงวัตถุไว้ติดตามการรักษา แพทย์ ผู้ดูแล และผู้ป่วยประเมินความใช้งานได้และความพึงพอใจเฉลี่ย 92.50%",
+  "ja": "SEIZALERTは、3次元の動きなどを記録して発作を検出し、その特徴を記述する手首装着型デバイスで、医師が治療経過を追うための客観的な情報を提供します。医師・介護者・患者による使いやすさと満足度の評価は平均92.50%でした。"
+ },
+ "AVI-25": {
+  "en": "Heartie CPR is a portable AI-and-IoT training kit that gives real-time feedback while students practise CPR. It weighs 1.3 kg (vs 2.2 kg for a standard manikin) and costs about 5,700 THB in materials, though larger independent validation is still needed.",
+  "th": "Heartie CPR เป็นชุดฝึก CPR แบบพกพาที่ใช้ AI และ IoT ให้ข้อมูลย้อนกลับแบบเรียลไทม์ระหว่างฝึก หนัก 1.3 กก. (หุ่นมาตรฐานหนัก 2.2 กก.) และต้นทุนวัสดุราว 5,700 บาท แต่ยังต้องทดสอบกับกลุ่มตัวอย่างที่ใหญ่ขึ้นและผู้ประเมินอิสระ",
+  "ja": "Heartie CPRは、練習中にリアルタイムでフィードバックするAI・IoT搭載の携帯型CPR訓練キットです。重さ1.3 kg（標準マネキンは2.2 kg）、材料費は約5,700バーツですが、より大規模で独立した検証が必要です。"
+ },
+ "AVI-26": {
+  "en": "An AI system that checks silkworms (UB-1 strain) for growth problems at each age stage, so sericulture centres can monitor large numbers before giving them to farmers with less manual work.",
+  "th": "ระบบ AI ตรวจความผิดปกติของหนอนไหม (สายพันธุ์ UB-1) ตามช่วงวัย ช่วยให้ศูนย์หม่อนไหมดูแลหนอนจำนวนมากก่อนแจกจ่ายให้เกษตรกรได้โดยใช้แรงคนน้อยลง",
+  "ja": "カイコ（UB-1系統）の齢期ごとの異常をAIで判定し、養蚕センターが農家へ配布する前に大量のカイコを少ない手間で管理できるようにするシステムです。"
+ },
+ "AVI-27": {
+  "en": "A small autonomous vehicle with a Raspberry Pi 5, camera and YOLOv8 that drives through oil palm plantations and flags leaves with signs of blight. It is a field screening tool; lab tests are still needed to confirm the fungus C. oryzae.",
+  "th": "รถอัตโนมัติขนาดเล็กที่ใช้ Raspberry Pi 5 กล้อง และ YOLOv8 วิ่งในสวนปาล์มน้ำมันเพื่อคัดกรองใบที่มีอาการใบไหม้ เป็นเครื่องมือคัดกรองภาคสนาม ยังต้องตรวจในห้องปฏิบัติการเพื่อยืนยันเชื้อ C. oryzae",
+  "ja": "Raspberry Pi 5、カメラ、YOLOv8を搭載した小型自律走行車で、アブラヤシ農園を走りながら葉枯れ病の症状がある葉を見つけます。現場でのスクリーニング用で、C. oryzaeの確定には実験室での検査が必要です。"
+ },
+ "AVI-28": {
+  "en": "Visipher AI estimates mental fatigue in real time from facial cues and gaze patterns using OpenCV and MediaPipe Face Mesh. Instead of fixed thresholds, it adapts to each person, aiming at driver and workplace safety.",
+  "th": "Visipher AI ประเมินความเหนื่อยล้าทางความคิดแบบเรียลไทม์จากสีหน้าและการมองด้วย OpenCV และ MediaPipe Face Mesh โดยปรับเกณฑ์ตามแต่ละบุคคลแทนการใช้ค่าตายตัว มุ่งใช้ด้านความปลอดภัยในการขับขี่และการทำงาน",
+  "ja": "Visipher AIは、OpenCVとMediaPipe Face Meshで表情と視線のパターンから認知疲労をリアルタイムに推定します。固定のしきい値ではなく個人に合わせて判定し、運転や職場の安全への応用を目指しています。"
+ },
+ "AVI-29": {
+  "en": "A LINE-based tool that uses YOLOv11 to detect citrus canker and leaf miner damage in photos of Tubtim Siam pomelo, a key crop of Nakhon Si Thammarat. It reached an mAP@50 of 95.6%.",
+  "th": "ระบบผ่าน LINE ที่ใช้ YOLOv11 ตรวจโรคแคงเกอร์และหนอนชอนใบจากภาพถ่ายส้มโอทับทิมสยาม พืชเศรษฐกิจสำคัญของนครศรีธรรมราช ได้ค่า mAP@50 สูงถึง 95.6%",
+  "ja": "ナコーンシータンマラート県の主要作物「タプティムサヤーム」ザボンの写真から、YOLOv11でかいよう病とハモグリガの被害を検出するLINEベースのシステムで、mAP@50は95.6%でした。"
+ },
+ "AVI-30": {
+  "en": "SalakCare replaces notebooks and coloured strings for tracking hand-pollinated salak (snake fruit) trees. It records each tree's location and expected harvest date in a database so farmers avoid picking fruit too early.",
+  "th": "SalakCare ใช้แทนการจดสมุดหรือผูกเชือกสีในการติดตามการผสมเกสรสละ ระบบบันทึกตำแหน่งต้นและวันเก็บเกี่ยวที่คาดไว้ลงฐานข้อมูล ช่วยให้เกษตรกรไม่เก็บผลเร็วเกินไป",
+  "ja": "SalakCareは、手作業で受粉させるサラク（スネークフルーツ）の記録をノートや色ひもに代えて管理するシステムです。木の位置と収穫予定日をデータベースに記録し、早すぎる収穫を防ぎます。"
+ },
+ "AVI-31": {
+  "en": "Phishing URLs that imitate Thai brands are rare in public datasets. Adding features that compare a URL with a dictionary of Thai brand names, including transliterated spellings, cut missed detections from 24.3% to 6.3%, though the Thai test URLs were synthetic.",
+  "th": "URL ฟิชชิงที่ปลอมเป็นแบรนด์ไทยแทบไม่มีในชุดข้อมูลสาธารณะ การเพิ่มฟีเจอร์เทียบ URL กับพจนานุกรมชื่อแบรนด์ไทย รวมถึงการสะกดแบบถอดเสียง ช่วยลดการตรวจพลาดจาก 24.3% เหลือ 6.3% แม้ URL ไทยที่ใช้ทดสอบจะเป็นข้อมูลสังเคราะห์",
+  "ja": "タイのブランドを装うフィッシングURLは公開データにほとんどありません。翻字表記を含むタイのブランド名辞書とURLを比較する特徴を加えると、見逃し率が24.3%から6.3%に下がりました。ただしテスト用のタイURLは合成データです。"
+ },
+ "AVI-32": {
+  "en": "RIZYN measures the electrical signals around rice roots with a stainless-steel probe and uses AI to detect and classify stress such as drought, salinity, nutrient shortage and heat, without harming the plant.",
+  "th": "RIZYN วัดสัญญาณไฟฟ้าชีวภาพรอบรากข้าวด้วยโพรบสแตนเลส แล้วใช้ AI ตรวจและจำแนกความเครียด เช่น ขาดน้ำ ดินเค็ม ขาดธาตุอาหาร และอากาศร้อน โดยไม่ทำลายต้นข้าว",
+  "ja": "RIZYNは、ステンレス製プローブで稲の根の周りの生体電気信号を測定し、水不足・塩害・栄養不足・高温などのストレスをAIで非破壊的に検出・分類します。"
+ },
+ "AVI-33": {
+  "en": "VeinGuard is an AI system that classifies chronic wounds, such as diabetic wounds, and estimates their risk, with telemedicine links for remote follow-up. With clinical validation it could help catch high-risk wounds earlier.",
+  "th": "VeinGuard เป็นระบบ AI จำแนกแผลเรื้อรัง เช่น แผลเบาหวาน และประเมินความเสี่ยง พร้อมเชื่อมต่อการแพทย์ทางไกลเพื่อติดตามผล หากผ่านการทดสอบทางคลินิก จะช่วยพบแผลเสี่ยงสูงได้เร็วขึ้น",
+  "ja": "VeinGuardは、糖尿病性潰瘍などの慢性創傷をAIで分類してリスクを評価し、遠隔医療で経過観察につなげるシステムです。臨床検証を経れば、高リスクの傷の早期発見に役立つ可能性があります。"
+ },
+ "AVI-34": {
+  "en": "SeboScan is a website that uses a CNN to classify four chronic inflammatory skin diseases (seborrheic dermatitis, psoriasis, atopic dermatitis and rosacea) from photos, as a preliminary screening aid.",
+  "th": "SeboScan เป็นเว็บไซต์ที่ใช้ CNN จำแนกโรคผิวหนังอักเสบเรื้อรัง 4 โรค ได้แก่ ผิวหนังอักเสบเซบเดิร์ม สะเก็ดเงิน ผื่นภูมิแพ้ผิวหนัง และโรซาเชีย จากภาพถ่าย เพื่อช่วยคัดกรองเบื้องต้น",
+  "ja": "SeboScanは、CNNを使って写真から脂漏性皮膚炎・乾癬・アトピー性皮膚炎・酒さの4つの慢性炎症性皮膚疾患を分類する、予備スクリーニング用のWebシステムです。"
+ },
+ "AVI-35": {
+  "en": "A web app that recognises objects through the camera and translates their names, then saves what you scanned to build vocabulary exercises, aimed at Thais travelling to China, Korea and Japan.",
+  "th": "เว็บแอปที่จดจำสิ่งของผ่านกล้องแล้วแปลชื่อเป็นภาษาต่างประเทศ จากนั้นเก็บคำที่สแกนไว้สร้างแบบฝึกคำศัพท์ สำหรับคนไทยที่เดินทางไปจีน เกาหลี และญี่ปุ่น",
+  "ja": "カメラで物体を認識して名前を翻訳し、スキャンした単語から語彙練習問題を作るWebアプリで、中国・韓国・日本へ渡航するタイ人を対象としています。"
+ },
+ "AVI-36": {
+  "en": "HorizOn v2 tunes a PC's operating system and GPU, without touching the game, to see whether it reduces frame time in VRChat. External tuning helped little when rendering lagged far behind; reducing the rendering load mattered more. The team also lists seven measurement pitfalls.",
+  "th": "HorizOn v2 ปรับระบบปฏิบัติการและ GPU ของคอมพิวเตอร์โดยไม่แตะตัวเกม เพื่อดูว่าลดเวลาเฟรมใน VRChat ได้หรือไม่ พบว่าการปรับภายนอกช่วยได้น้อยเมื่อการเรนเดอร์ช้ากว่าจอมาก การลดภาระเรนเดอร์สำคัญกว่า และยังสรุปข้อผิดพลาดในการวัดไว้ 7 ข้อ",
+  "ja": "HorizOn v2はゲーム本体に触れずにPCのOSとGPUを調整し、VRChatのフレーム時間が短くなるかを検証しました。描画が大きく遅れている場合、外部調整の効果は小さく、描画負荷を下げることの方が重要でした。計測上の落とし穴7つも報告しています。"
+ },
+ "AVI-37": {
+  "en": "YOEDO (You Only Eat Durian Once) is an Android app that detects durian leaf diseases offline in real time with a YOLO model using rotated bounding boxes, trained on 4,668 labelled leaves in seven categories. It is published on Google Play.",
+  "th": "YOEDO (You Only Eat Durian Once) เป็นแอป Android ที่ตรวจโรคใบทุเรียนแบบเรียลไทม์โดยไม่ต้องใช้อินเทอร์เน็ต ด้วยโมเดล YOLO แบบกรอบหมุนได้ ฝึกจากใบที่ติดป้ายแล้ว 4,668 ใบใน 7 หมวด และเผยแพร่บน Google Play แล้ว",
+  "ja": "YOEDO（You Only Eat Durian Once）は、回転バウンディングボックス対応のYOLOでドリアンの葉の病気をオフラインかつリアルタイムに検出するAndroidアプリです。7分類・4,668枚の注釈付き葉で学習し、Google Playで公開されています。"
+ },
+ "AVI-38": {
+  "en": "\"Language Tax\": using parallel texts and existing tokenizers, this study measures how many more tokens Japanese and Thai need than English for the same content, separating the effect of language length from the effect of tokenization.",
+  "th": "\"ภาษีภาษา\" งานนี้ใช้ข้อความคู่ขนานและตัวตัดโทเคนที่มีอยู่ วัดว่าภาษาญี่ปุ่นและภาษาไทยต้องใช้โทเคนมากกว่าภาษาอังกฤษเท่าไรสำหรับเนื้อหาเดียวกัน โดยแยกผลจากความยาวของภาษาออกจากผลของการตัดโทเคน",
+  "ja": "「言語税」：対訳コーパスと既存のトークナイザーを使い、同じ内容に日本語とタイ語が英語より何倍のトークンを必要とするかを測定し、言語表現の長さの影響とトークン化の影響を区別しました。"
+ }
+}

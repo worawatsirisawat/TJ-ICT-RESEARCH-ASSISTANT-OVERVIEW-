@@ -1,0 +1,9 @@
+{
+ "_note": "Manual fixes checked by eye against the Abstract Book pages (pdf_page). Applied after 01_parse.",
+ "AVI-13": {"students": ["Thatt Bunnag", "Edsara Youwananggoon", "Nathanon Ratchathornbuathip"],
+            "advisors": ["Atthaphon Lorphan", "Art-ong Mukngoen"],
+            "affiliation": "Chitralada School, Bangkok, Thailand"},
+ "AVI-16": {"title": "Prediction of Rifampicin Resistance from rpoB Mutations Using Machine Learning and RpoB Structural Features to Support Anti-Tuberculosis Drug Design"},
+ "AVI-27": {"title": "Intelligent Vehicle for Detecting Oil Palm Leaf Blight Caused by C. oryzae"},
+ "IOT-01": {"students": ["Haruhito Sakai", "Yukina Hiyama"]}
+}

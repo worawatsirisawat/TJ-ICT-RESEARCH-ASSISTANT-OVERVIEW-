@@ -1,0 +1,5 @@
+{
+ "_note": "Checked by eye (poster header images) on 2026-12-13.",
+ "assign": {"SSE-05": "SSE-05", "P123": "AVI-33", "P073": "SSE-17"},
+ "ignore": {"P037": "byte-identical duplicate of SSE-05.pdf placed in the AR_VR folder; the real Project37 poster is not in the upload"}
+}

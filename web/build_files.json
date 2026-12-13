@@ -1,0 +1,1518 @@
+{
+ "posters": {
+  "AVI-37": {
+   "images": [
+    {
+     "thumb": "files/posters/AVI-37-1-thumb.webp",
+     "full": "files/posters/AVI-37-1-full.webp",
+     "w": 4725,
+     "h": 5316
+    }
+   ],
+   "pdf": [
+    "files/posters/AVI-37.pdf"
+   ]
+  },
+  "AVI-01": {
+   "images": [
+    {
+     "thumb": "files/posters/AVI-01-1-thumb.webp",
+     "full": "files/posters/AVI-01-1-full.webp",
+     "w": 4967,
+     "h": 7022
+    }
+   ],
+   "pdf": [
+    "files/posters/AVI-01.pdf"
+   ]
+  },
+  "AVI-24": {
+   "images": [
+    {
+     "thumb": "files/posters/AVI-24-1-thumb.webp",
+     "full": "files/posters/AVI-24-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/AVI-24.pdf"
+   ]
+  },
+  "AVI-25": {
+   "images": [
+    {
+     "thumb": "files/posters/AVI-25-1-thumb.webp",
+     "full": "files/posters/AVI-25-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/AVI-25.pdf"
+   ]
+  },
+  "AVI-27": {
+   "images": [
+    {
+     "thumb": "files/posters/AVI-27-1-thumb.webp",
+     "full": "files/posters/AVI-27-1-full.webp",
+     "w": 4961,
+     "h": 7028
+    }
+   ],
+   "pdf": [
+    "files/posters/AVI-27.pdf"
+   ]
+  },
+  "AVI-28": {
+   "images": [
+    {
+     "thumb": "files/posters/AVI-28-1-thumb.webp",
+     "full": "files/posters/AVI-28-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    },
+    {
+     "thumb": "files/posters/AVI-28-2-thumb.webp",
+     "full": "files/posters/AVI-28-2-full.webp",
+     "w": 4961,
+     "h": 7029
+    },
+    {
+     "thumb": "files/posters/AVI-28-3-thumb.webp",
+     "full": "files/posters/AVI-28-3-full.webp",
+     "w": 4961,
+     "h": 7029
+    },
+    {
+     "thumb": "files/posters/AVI-28-4-thumb.webp",
+     "full": "files/posters/AVI-28-4-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/AVI-28-1.pdf",
+    "files/posters/AVI-28-2.pdf",
+    "files/posters/AVI-28-3.pdf",
+    "files/posters/AVI-28-4.pdf"
+   ]
+  },
+  "AVI-29": {
+   "images": [
+    {
+     "thumb": "files/posters/AVI-29-1-thumb.webp",
+     "full": "files/posters/AVI-29-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/AVI-29.pdf"
+   ]
+  },
+  "AVI-30": {
+   "images": [
+    {
+     "thumb": "files/posters/AVI-30-1-thumb.webp",
+     "full": "files/posters/AVI-30-1-full.webp",
+     "w": 2480,
+     "h": 3508
+    }
+   ],
+   "pdf": [
+    "files/posters/AVI-30.pdf"
+   ]
+  },
+  "AVI-31": {
+   "images": [
+    {
+     "thumb": "files/posters/AVI-31-1-thumb.webp",
+     "full": "files/posters/AVI-31-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/AVI-31.pdf"
+   ]
+  },
+  "AVI-02": {
+   "images": [
+    {
+     "thumb": "files/posters/AVI-02-1-thumb.webp",
+     "full": "files/posters/AVI-02-1-full.webp",
+     "w": 1755,
+     "h": 2480
+    }
+   ],
+   "pdf": [
+    "files/posters/AVI-02.pdf"
+   ]
+  },
+  "AVI-34": {
+   "images": [
+    {
+     "thumb": "files/posters/AVI-34-1-thumb.webp",
+     "full": "files/posters/AVI-34-1-full.webp",
+     "w": 4968,
+     "h": 7022
+    }
+   ],
+   "pdf": [
+    "files/posters/AVI-34.pdf"
+   ]
+  },
+  "AVI-35": {
+   "images": [
+    {
+     "thumb": "files/posters/AVI-35-1-thumb.webp",
+     "full": "files/posters/AVI-35-1-full.webp",
+     "w": 2480,
+     "h": 3508
+    }
+   ],
+   "pdf": [
+    "files/posters/AVI-35.pdf"
+   ]
+  },
+  "AVI-36": {
+   "images": [
+    {
+     "thumb": "files/posters/AVI-36-1-thumb.webp",
+     "full": "files/posters/AVI-36-1-full.webp",
+     "w": 4967,
+     "h": 7021
+    }
+   ],
+   "pdf": [
+    "files/posters/AVI-36.pdf"
+   ]
+  },
+  "AVI-03": {
+   "images": [
+    {
+     "thumb": "files/posters/AVI-03-1-thumb.webp",
+     "full": "files/posters/AVI-03-1-full.webp",
+     "w": 4968,
+     "h": 7022
+    }
+   ],
+   "pdf": [
+    "files/posters/AVI-03.pdf"
+   ]
+  },
+  "AVI-04": {
+   "images": [
+    {
+     "thumb": "files/posters/AVI-04-1-thumb.webp",
+     "full": "files/posters/AVI-04-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/AVI-04.pdf"
+   ]
+  },
+  "AVI-05": {
+   "images": [
+    {
+     "thumb": "files/posters/AVI-05-1-thumb.webp",
+     "full": "files/posters/AVI-05-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/AVI-05.pdf"
+   ]
+  },
+  "AVI-06": {
+   "images": [
+    {
+     "thumb": "files/posters/AVI-06-1-thumb.webp",
+     "full": "files/posters/AVI-06-1-full.webp",
+     "w": 1241,
+     "h": 1754
+    }
+   ],
+   "pdf": [
+    "files/posters/AVI-06.pdf"
+   ]
+  },
+  "AVI-07": {
+   "images": [
+    {
+     "thumb": "files/posters/AVI-07-1-thumb.webp",
+     "full": "files/posters/AVI-07-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/AVI-07.pdf"
+   ]
+  },
+  "AVI-08": {
+   "images": [
+    {
+     "thumb": "files/posters/AVI-08-1-thumb.webp",
+     "full": "files/posters/AVI-08-1-full.webp",
+     "w": 3509,
+     "h": 4967
+    }
+   ],
+   "pdf": [
+    "files/posters/AVI-08.pdf"
+   ]
+  },
+  "AVI-09": {
+   "images": [
+    {
+     "thumb": "files/posters/AVI-09-1-thumb.webp",
+     "full": "files/posters/AVI-09-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/AVI-09.pdf"
+   ]
+  },
+  "AVI-10": {
+   "images": [
+    {
+     "thumb": "files/posters/AVI-10-1-thumb.webp",
+     "full": "files/posters/AVI-10-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/AVI-10.pdf"
+   ]
+  },
+  "AVI-11": {
+   "images": [
+    {
+     "thumb": "files/posters/AVI-11-1-thumb.webp",
+     "full": "files/posters/AVI-11-1-full.webp",
+     "w": 4967,
+     "h": 7021
+    }
+   ],
+   "pdf": [
+    "files/posters/AVI-11.pdf"
+   ]
+  },
+  "AVI-12": {
+   "images": [
+    {
+     "thumb": "files/posters/AVI-12-1-thumb.webp",
+     "full": "files/posters/AVI-12-1-full.webp",
+     "w": 4961,
+     "h": 7028
+    }
+   ],
+   "pdf": [
+    "files/posters/AVI-12.pdf"
+   ]
+  },
+  "AVI-13": {
+   "images": [
+    {
+     "thumb": "files/posters/AVI-13-1-thumb.webp",
+     "full": "files/posters/AVI-13-1-full.webp",
+     "w": 4961,
+     "h": 7086
+    }
+   ],
+   "pdf": [
+    "files/posters/AVI-13.pdf"
+   ]
+  },
+  "AVI-14": {
+   "images": [
+    {
+     "thumb": "files/posters/AVI-14-1-thumb.webp",
+     "full": "files/posters/AVI-14-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/AVI-14.pdf"
+   ]
+  },
+  "AVI-15": {
+   "images": [
+    {
+     "thumb": "files/posters/AVI-15-1-thumb.webp",
+     "full": "files/posters/AVI-15-1-full.webp",
+     "w": 1241,
+     "h": 1754
+    }
+   ],
+   "pdf": [
+    "files/posters/AVI-15.pdf"
+   ]
+  },
+  "AVI-16": {
+   "images": [
+    {
+     "thumb": "files/posters/AVI-16-1-thumb.webp",
+     "full": "files/posters/AVI-16-1-full.webp",
+     "w": 4967,
+     "h": 7021
+    }
+   ],
+   "pdf": [
+    "files/posters/AVI-16.pdf"
+   ]
+  },
+  "AVI-17": {
+   "images": [
+    {
+     "thumb": "files/posters/AVI-17-1-thumb.webp",
+     "full": "files/posters/AVI-17-1-full.webp",
+     "w": 4968,
+     "h": 7022
+    }
+   ],
+   "pdf": [
+    "files/posters/AVI-17.pdf"
+   ]
+  },
+  "AVI-18": {
+   "images": [
+    {
+     "thumb": "files/posters/AVI-18-1-thumb.webp",
+     "full": "files/posters/AVI-18-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/AVI-18.pdf"
+   ]
+  },
+  "AVI-19": {
+   "images": [
+    {
+     "thumb": "files/posters/AVI-19-1-thumb.webp",
+     "full": "files/posters/AVI-19-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/AVI-19.pdf"
+   ]
+  },
+  "AVI-20": {
+   "images": [
+    {
+     "thumb": "files/posters/AVI-20-1-thumb.webp",
+     "full": "files/posters/AVI-20-1-full.webp",
+     "w": 4967,
+     "h": 7021
+    }
+   ],
+   "pdf": [
+    "files/posters/AVI-20.pdf"
+   ]
+  },
+  "AVI-22": {
+   "images": [
+    {
+     "thumb": "files/posters/AVI-22-1-thumb.webp",
+     "full": "files/posters/AVI-22-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/AVI-22.pdf"
+   ]
+  },
+  "IOT-01": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-01-1-thumb.webp",
+     "full": "files/posters/IOT-01-1-full.webp",
+     "w": 2480,
+     "h": 3508
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-01.pdf"
+   ]
+  },
+  "IOT-02": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-02-1-thumb.webp",
+     "full": "files/posters/IOT-02-1-full.webp",
+     "w": 1241,
+     "h": 1754
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-02.pdf"
+   ]
+  },
+  "IOT-03": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-03-1-thumb.webp",
+     "full": "files/posters/IOT-03-1-full.webp",
+     "w": 4961,
+     "h": 7028
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-03.pdf"
+   ]
+  },
+  "IOT-30": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-30-1-thumb.webp",
+     "full": "files/posters/IOT-30-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-30.pdf"
+   ]
+  },
+  "IOT-31": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-31-1-thumb.webp",
+     "full": "files/posters/IOT-31-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-31.pdf"
+   ]
+  },
+  "IOT-32": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-32-1-thumb.webp",
+     "full": "files/posters/IOT-32-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-32.pdf"
+   ]
+  },
+  "IOT-04": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-04-1-thumb.webp",
+     "full": "files/posters/IOT-04-1-full.webp",
+     "w": 1241,
+     "h": 1755
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-04.pdf"
+   ]
+  },
+  "IOT-33": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-33-1-thumb.webp",
+     "full": "files/posters/IOT-33-1-full.webp",
+     "w": 4961,
+     "h": 7028
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-33.pdf"
+   ]
+  },
+  "IOT-34": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-34-1-thumb.webp",
+     "full": "files/posters/IOT-34-1-full.webp",
+     "w": 1575,
+     "h": 2100
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-34.pdf"
+   ]
+  },
+  "IOT-35": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-35-1-thumb.webp",
+     "full": "files/posters/IOT-35-1-full.webp",
+     "w": 4968,
+     "h": 7022
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-35.pdf"
+   ]
+  },
+  "IOT-36": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-36-1-thumb.webp",
+     "full": "files/posters/IOT-36-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-36.pdf"
+   ]
+  },
+  "IOT-37": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-37-1-thumb.webp",
+     "full": "files/posters/IOT-37-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-37.pdf"
+   ]
+  },
+  "IOT-05": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-05-1-thumb.webp",
+     "full": "files/posters/IOT-05-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-05.pdf"
+   ]
+  },
+  "IOT-06": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-06-1-thumb.webp",
+     "full": "files/posters/IOT-06-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-06.pdf"
+   ]
+  },
+  "IOT-07": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-07-1-thumb.webp",
+     "full": "files/posters/IOT-07-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-07.pdf"
+   ]
+  },
+  "IOT-08": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-08-1-thumb.webp",
+     "full": "files/posters/IOT-08-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-08.pdf"
+   ]
+  },
+  "IOT-09": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-09-1-thumb.webp",
+     "full": "files/posters/IOT-09-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-09.pdf"
+   ]
+  },
+  "IOT-10": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-10-1-thumb.webp",
+     "full": "files/posters/IOT-10-1-full.webp",
+     "w": 4967,
+     "h": 7022
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-10.pdf"
+   ]
+  },
+  "IOT-12": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-12-1-thumb.webp",
+     "full": "files/posters/IOT-12-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-12.pdf"
+   ]
+  },
+  "IOT-13": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-13-1-thumb.webp",
+     "full": "files/posters/IOT-13-1-full.webp",
+     "w": 4961,
+     "h": 7069
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-13.pdf"
+   ]
+  },
+  "IOT-14": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-14-1-thumb.webp",
+     "full": "files/posters/IOT-14-1-full.webp",
+     "w": 4968,
+     "h": 7022
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-14.pdf"
+   ]
+  },
+  "IOT-15": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-15-1-thumb.webp",
+     "full": "files/posters/IOT-15-1-full.webp",
+     "w": 2480,
+     "h": 3508
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-15.pdf"
+   ]
+  },
+  "IOT-16": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-16-1-thumb.webp",
+     "full": "files/posters/IOT-16-1-full.webp",
+     "w": 4968,
+     "h": 7022
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-16.pdf"
+   ]
+  },
+  "IOT-17": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-17-1-thumb.webp",
+     "full": "files/posters/IOT-17-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-17.pdf"
+   ]
+  },
+  "IOT-18": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-18-1-thumb.webp",
+     "full": "files/posters/IOT-18-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-18.pdf"
+   ]
+  },
+  "IOT-19": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-19-1-thumb.webp",
+     "full": "files/posters/IOT-19-1-full.webp",
+     "w": 4961,
+     "h": 7028
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-19.pdf"
+   ]
+  },
+  "IOT-20": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-20-1-thumb.webp",
+     "full": "files/posters/IOT-20-1-full.webp",
+     "w": 4968,
+     "h": 7022
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-20.pdf"
+   ]
+  },
+  "IOT-21": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-21-1-thumb.webp",
+     "full": "files/posters/IOT-21-1-full.webp",
+     "w": 5316,
+     "h": 8268
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-21.pdf"
+   ]
+  },
+  "IOT-22": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-22-1-thumb.webp",
+     "full": "files/posters/IOT-22-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-22.pdf"
+   ]
+  },
+  "IOT-23": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-23-1-thumb.webp",
+     "full": "files/posters/IOT-23-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-23.pdf"
+   ]
+  },
+  "IOT-24": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-24-1-thumb.webp",
+     "full": "files/posters/IOT-24-1-full.webp",
+     "w": 4967,
+     "h": 7022
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-24.pdf"
+   ]
+  },
+  "IOT-25": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-25-1-thumb.webp",
+     "full": "files/posters/IOT-25-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-25.pdf"
+   ]
+  },
+  "IOT-26": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-26-1-thumb.webp",
+     "full": "files/posters/IOT-26-1-full.webp",
+     "w": 1275,
+     "h": 1650
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-26.pdf"
+   ]
+  },
+  "IOT-27": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-27-1-thumb.webp",
+     "full": "files/posters/IOT-27-1-full.webp",
+     "w": 3508,
+     "h": 4968
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-27.pdf"
+   ]
+  },
+  "IOT-28": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-28-1-thumb.webp",
+     "full": "files/posters/IOT-28-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-28.pdf"
+   ]
+  },
+  "IOT-29": {
+   "images": [
+    {
+     "thumb": "files/posters/IOT-29-1-thumb.webp",
+     "full": "files/posters/IOT-29-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/IOT-29.pdf"
+   ]
+  },
+  "RLT-01": {
+   "images": [
+    {
+     "thumb": "files/posters/RLT-01-1-thumb.webp",
+     "full": "files/posters/RLT-01-1-full.webp",
+     "w": 2480,
+     "h": 3508
+    }
+   ],
+   "pdf": [
+    "files/posters/RLT-01.pdf"
+   ]
+  },
+  "RLT-02": {
+   "images": [
+    {
+     "thumb": "files/posters/RLT-02-1-thumb.webp",
+     "full": "files/posters/RLT-02-1-full.webp",
+     "w": 4961,
+     "h": 7028
+    }
+   ],
+   "pdf": [
+    "files/posters/RLT-02.pdf"
+   ]
+  },
+  "RLT-03": {
+   "images": [
+    {
+     "thumb": "files/posters/RLT-03-1-thumb.webp",
+     "full": "files/posters/RLT-03-1-full.webp",
+     "w": 1241,
+     "h": 1755
+    }
+   ],
+   "pdf": [
+    "files/posters/RLT-03.pdf"
+   ]
+  },
+  "RLT-04": {
+   "images": [
+    {
+     "thumb": "files/posters/RLT-04-1-thumb.webp",
+     "full": "files/posters/RLT-04-1-full.webp",
+     "w": 4967,
+     "h": 7022
+    }
+   ],
+   "pdf": [
+    "files/posters/RLT-04.pdf"
+   ]
+  },
+  "RLT-05": {
+   "images": [
+    {
+     "thumb": "files/posters/RLT-05-1-thumb.webp",
+     "full": "files/posters/RLT-05-1-full.webp",
+     "w": 1125,
+     "h": 1625
+    }
+   ],
+   "pdf": [
+    "files/posters/RLT-05.pdf"
+   ]
+  },
+  "RLT-06": {
+   "images": [
+    {
+     "thumb": "files/posters/RLT-06-1-thumb.webp",
+     "full": "files/posters/RLT-06-1-full.webp",
+     "w": 4967,
+     "h": 7022
+    }
+   ],
+   "pdf": [
+    "files/posters/RLT-06.pdf"
+   ]
+  },
+  "RLT-07": {
+   "images": [
+    {
+     "thumb": "files/posters/RLT-07-1-thumb.webp",
+     "full": "files/posters/RLT-07-1-full.webp",
+     "w": 1241,
+     "h": 1755
+    }
+   ],
+   "pdf": [
+    "files/posters/RLT-07.pdf"
+   ]
+  },
+  "RLT-08": {
+   "images": [
+    {
+     "thumb": "files/posters/RLT-08-1-thumb.webp",
+     "full": "files/posters/RLT-08-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/RLT-08.pdf"
+   ]
+  },
+  "RAC-01": {
+   "images": [
+    {
+     "thumb": "files/posters/RAC-01-1-thumb.webp",
+     "full": "files/posters/RAC-01-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/RAC-01.pdf"
+   ]
+  },
+  "RAC-08": {
+   "images": [
+    {
+     "thumb": "files/posters/RAC-08-1-thumb.webp",
+     "full": "files/posters/RAC-08-1-full.webp",
+     "w": 4968,
+     "h": 7022
+    }
+   ],
+   "pdf": [
+    "files/posters/RAC-08.pdf"
+   ]
+  },
+  "RAC-09": {
+   "images": [
+    {
+     "thumb": "files/posters/RAC-09-1-thumb.webp",
+     "full": "files/posters/RAC-09-1-full.webp",
+     "w": 4967,
+     "h": 7022
+    }
+   ],
+   "pdf": [
+    "files/posters/RAC-09.pdf"
+   ]
+  },
+  "RAC-04": {
+   "images": [
+    {
+     "thumb": "files/posters/RAC-04-1-thumb.webp",
+     "full": "files/posters/RAC-04-1-full.webp",
+     "w": 1241,
+     "h": 1755
+    }
+   ],
+   "pdf": [
+    "files/posters/RAC-04.pdf"
+   ]
+  },
+  "RAC-06": {
+   "images": [
+    {
+     "thumb": "files/posters/RAC-06-1-thumb.webp",
+     "full": "files/posters/RAC-06-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/RAC-06.pdf"
+   ]
+  },
+  "RAC-07": {
+   "images": [
+    {
+     "thumb": "files/posters/RAC-07-1-thumb.webp",
+     "full": "files/posters/RAC-07-1-full.webp",
+     "w": 5316,
+     "h": 8268
+    }
+   ],
+   "pdf": [
+    "files/posters/RAC-07.pdf"
+   ]
+  },
+  "SSE-26": {
+   "images": [
+    {
+     "thumb": "files/posters/SSE-26-1-thumb.webp",
+     "full": "files/posters/SSE-26-1-full.webp",
+     "w": 4961,
+     "h": 7028
+    }
+   ],
+   "pdf": [
+    "files/posters/SSE-26.pdf"
+   ]
+  },
+  "SSE-27": {
+   "images": [
+    {
+     "thumb": "files/posters/SSE-27-1-thumb.webp",
+     "full": "files/posters/SSE-27-1-full.webp",
+     "w": 5316,
+     "h": 7086
+    }
+   ],
+   "pdf": [
+    "files/posters/SSE-27.pdf"
+   ]
+  },
+  "SSE-28": {
+   "images": [
+    {
+     "thumb": "files/posters/SSE-28-1-thumb.webp",
+     "full": "files/posters/SSE-28-1-full.webp",
+     "w": 4968,
+     "h": 7022
+    }
+   ],
+   "pdf": [
+    "files/posters/SSE-28.pdf"
+   ]
+  },
+  "SSE-01": {
+   "images": [
+    {
+     "thumb": "files/posters/SSE-01-1-thumb.webp",
+     "full": "files/posters/SSE-01-1-full.webp",
+     "w": 4967,
+     "h": 7022
+    }
+   ],
+   "pdf": [
+    "files/posters/SSE-01.pdf"
+   ]
+  },
+  "SSE-02": {
+   "images": [
+    {
+     "thumb": "files/posters/SSE-02-1-thumb.webp",
+     "full": "files/posters/SSE-02-1-full.webp",
+     "w": 4967,
+     "h": 7021
+    }
+   ],
+   "pdf": [
+    "files/posters/SSE-02.pdf"
+   ]
+  },
+  "SSE-06": {
+   "images": [
+    {
+     "thumb": "files/posters/SSE-06-1-thumb.webp",
+     "full": "files/posters/SSE-06-1-full.webp",
+     "w": 4967,
+     "h": 7022
+    }
+   ],
+   "pdf": [
+    "files/posters/SSE-06.pdf"
+   ]
+  },
+  "SSE-07": {
+   "images": [
+    {
+     "thumb": "files/posters/SSE-07-1-thumb.webp",
+     "full": "files/posters/SSE-07-1-full.webp",
+     "w": 1754,
+     "h": 2481
+    }
+   ],
+   "pdf": [
+    "files/posters/SSE-07.pdf"
+   ]
+  },
+  "SSE-08": {
+   "images": [
+    {
+     "thumb": "files/posters/SSE-08-1-thumb.webp",
+     "full": "files/posters/SSE-08-1-full.webp",
+     "w": 4967,
+     "h": 7022
+    }
+   ],
+   "pdf": [
+    "files/posters/SSE-08.pdf"
+   ]
+  },
+  "SSE-09": {
+   "images": [
+    {
+     "thumb": "files/posters/SSE-09-1-thumb.webp",
+     "full": "files/posters/SSE-09-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/SSE-09.pdf"
+   ]
+  },
+  "SSE-10": {
+   "images": [
+    {
+     "thumb": "files/posters/SSE-10-1-thumb.webp",
+     "full": "files/posters/SSE-10-1-full.webp",
+     "w": 4968,
+     "h": 7022
+    }
+   ],
+   "pdf": [
+    "files/posters/SSE-10.pdf"
+   ]
+  },
+  "SSE-11": {
+   "images": [
+    {
+     "thumb": "files/posters/SSE-11-1-thumb.webp",
+     "full": "files/posters/SSE-11-1-full.webp",
+     "w": 4968,
+     "h": 7023
+    }
+   ],
+   "pdf": [
+    "files/posters/SSE-11.pdf"
+   ]
+  },
+  "SSE-13": {
+   "images": [
+    {
+     "thumb": "files/posters/SSE-13-1-thumb.webp",
+     "full": "files/posters/SSE-13-1-full.webp",
+     "w": 4783,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/SSE-13.pdf"
+   ]
+  },
+  "SSE-14": {
+   "images": [
+    {
+     "thumb": "files/posters/SSE-14-1-thumb.webp",
+     "full": "files/posters/SSE-14-1-full.webp",
+     "w": 4961,
+     "h": 7028
+    }
+   ],
+   "pdf": [
+    "files/posters/SSE-14.pdf"
+   ]
+  },
+  "SSE-15": {
+   "images": [
+    {
+     "thumb": "files/posters/SSE-15-1-thumb.webp",
+     "full": "files/posters/SSE-15-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/SSE-15.pdf"
+   ]
+  },
+  "SSE-16": {
+   "images": [
+    {
+     "thumb": "files/posters/SSE-16-1-thumb.webp",
+     "full": "files/posters/SSE-16-1-full.webp",
+     "w": 4965,
+     "h": 7021
+    }
+   ],
+   "pdf": [
+    "files/posters/SSE-16.pdf"
+   ]
+  },
+  "SSE-18": {
+   "images": [
+    {
+     "thumb": "files/posters/SSE-18-1-thumb.webp",
+     "full": "files/posters/SSE-18-1-full.webp",
+     "w": 1240,
+     "h": 1755
+    }
+   ],
+   "pdf": [
+    "files/posters/SSE-18.pdf"
+   ]
+  },
+  "SSE-20": {
+   "images": [
+    {
+     "thumb": "files/posters/SSE-20-1-thumb.webp",
+     "full": "files/posters/SSE-20-1-full.webp",
+     "w": 4965,
+     "h": 7021
+    }
+   ],
+   "pdf": [
+    "files/posters/SSE-20.pdf"
+   ]
+  },
+  "SSE-21": {
+   "images": [
+    {
+     "thumb": "files/posters/SSE-21-1-thumb.webp",
+     "full": "files/posters/SSE-21-1-full.webp",
+     "w": 866,
+     "h": 1224
+    }
+   ],
+   "pdf": [
+    "files/posters/SSE-21.pdf"
+   ]
+  },
+  "SSE-22": {
+   "images": [
+    {
+     "thumb": "files/posters/SSE-22-1-thumb.webp",
+     "full": "files/posters/SSE-22-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/SSE-22.pdf"
+   ]
+  },
+  "SSE-24": {
+   "images": [
+    {
+     "thumb": "files/posters/SSE-24-1-thumb.webp",
+     "full": "files/posters/SSE-24-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/SSE-24.pdf"
+   ]
+  },
+  "SSE-05": {
+   "images": [
+    {
+     "thumb": "files/posters/SSE-05-1-thumb.webp",
+     "full": "files/posters/SSE-05-1-full.webp",
+     "w": 600,
+     "h": 900
+    }
+   ],
+   "pdf": [
+    "files/posters/SSE-05.pdf"
+   ]
+  },
+  "AVI-33": {
+   "images": [
+    {
+     "thumb": "files/posters/AVI-33-1-thumb.webp",
+     "full": "files/posters/AVI-33-1-full.webp",
+     "w": 866,
+     "h": 1224
+    }
+   ],
+   "pdf": [
+    "files/posters/AVI-33.pdf"
+   ]
+  },
+  "SSE-17": {
+   "images": [
+    {
+     "thumb": "files/posters/SSE-17-1-thumb.webp",
+     "full": "files/posters/SSE-17-1-full.webp",
+     "w": 4961,
+     "h": 7029
+    }
+   ],
+   "pdf": [
+    "files/posters/SSE-17.pdf"
+   ]
+  }
+ },
+ "papers": {
+  "AVI-01": "files/papers/AVI-01.pdf",
+  "AVI-02": "files/papers/AVI-02.pdf",
+  "AVI-03": "files/papers/AVI-03.pdf",
+  "AVI-04": "files/papers/AVI-04.pdf",
+  "AVI-05": "files/papers/AVI-05.pdf",
+  "AVI-06": "files/papers/AVI-06.pdf",
+  "AVI-07": "files/papers/AVI-07.pdf",
+  "AVI-08": "files/papers/AVI-08.pdf",
+  "AVI-09": "files/papers/AVI-09.pdf",
+  "AVI-10": "files/papers/AVI-10.pdf",
+  "AVI-11": "files/papers/AVI-11.pdf",
+  "AVI-12": "files/papers/AVI-12.pdf",
+  "AVI-13": "files/papers/AVI-13.pdf",
+  "AVI-14": "files/papers/AVI-14.pdf",
+  "AVI-15": "files/papers/AVI-15.pdf",
+  "AVI-16": "files/papers/AVI-16.pdf",
+  "AVI-17": "files/papers/AVI-17.pdf",
+  "AVI-18": "files/papers/AVI-18.pdf",
+  "AVI-19": "files/papers/AVI-19.pdf",
+  "AVI-20": "files/papers/AVI-20.pdf",
+  "AVI-21": "files/papers/AVI-21.pdf",
+  "AVI-22": "files/papers/AVI-22.pdf",
+  "AVI-23": "files/papers/AVI-23.pdf",
+  "AVI-24": "files/papers/AVI-24.pdf",
+  "AVI-25": "files/papers/AVI-25.pdf",
+  "AVI-26": "files/papers/AVI-26.pdf",
+  "AVI-27": "files/papers/AVI-27.pdf",
+  "AVI-28": "files/papers/AVI-28.pdf",
+  "AVI-29": "files/papers/AVI-29.pdf",
+  "AVI-30": "files/papers/AVI-30.pdf",
+  "AVI-31": "files/papers/AVI-31.pdf",
+  "AVI-32": "files/papers/AVI-32.pdf",
+  "AVI-33": "files/papers/AVI-33.pdf",
+  "AVI-34": "files/papers/AVI-34.pdf",
+  "AVI-35": "files/papers/AVI-35.pdf",
+  "AVI-37": "files/papers/AVI-37.pdf",
+  "IOT-01": "files/papers/IOT-01.pdf",
+  "IOT-02": "files/papers/IOT-02.pdf",
+  "IOT-03": "files/papers/IOT-03.pdf",
+  "IOT-04": "files/papers/IOT-04.pdf",
+  "IOT-05": "files/papers/IOT-05.pdf",
+  "IOT-06": "files/papers/IOT-06.pdf",
+  "IOT-07": "files/papers/IOT-07.pdf",
+  "IOT-08": "files/papers/IOT-08.pdf",
+  "IOT-09": "files/papers/IOT-09.pdf",
+  "IOT-10": "files/papers/IOT-10.pdf",
+  "IOT-11": "files/papers/IOT-11.pdf",
+  "IOT-12": "files/papers/IOT-12.pdf",
+  "IOT-13": "files/papers/IOT-13.pdf",
+  "IOT-14": "files/papers/IOT-14.pdf",
+  "IOT-15": "files/papers/IOT-15.pdf",
+  "IOT-16": "files/papers/IOT-16.pdf",
+  "IOT-17": "files/papers/IOT-17.pdf",
+  "IOT-18": "files/papers/IOT-18.pdf",
+  "IOT-19": "files/papers/IOT-19.pdf",
+  "IOT-20": "files/papers/IOT-20.pdf",
+  "IOT-21": "files/papers/IOT-21.pdf",
+  "IOT-22": "files/papers/IOT-22.pdf",
+  "IOT-23": "files/papers/IOT-23.pdf",
+  "IOT-24": "files/papers/IOT-24.pdf",
+  "IOT-25": "files/papers/IOT-25.pdf",
+  "IOT-26": "files/papers/IOT-26.pdf",
+  "IOT-27": "files/papers/IOT-27.pdf",
+  "IOT-28": "files/papers/IOT-28.pdf",
+  "IOT-29": "files/papers/IOT-29.pdf",
+  "IOT-30": "files/papers/IOT-30.pdf",
+  "IOT-31": "files/papers/IOT-31.pdf",
+  "IOT-32": "files/papers/IOT-32.pdf",
+  "IOT-33": "files/papers/IOT-33.pdf",
+  "IOT-34": "files/papers/IOT-34.pdf",
+  "IOT-35": "files/papers/IOT-35.pdf",
+  "IOT-36": "files/papers/IOT-36.pdf",
+  "IOT-37": "files/papers/IOT-37.pdf",
+  "IOT-38": "files/papers/IOT-38.pdf",
+  "IOT-39": "files/papers/IOT-39.pdf",
+  "RAC-01": "files/papers/RAC-01.pdf",
+  "RAC-02": "files/papers/RAC-02.pdf",
+  "RAC-03": "files/papers/RAC-03.pdf",
+  "RAC-04": "files/papers/RAC-04.pdf",
+  "RAC-05": "files/papers/RAC-05.pdf",
+  "RAC-06": "files/papers/RAC-06.pdf",
+  "RAC-07": "files/papers/RAC-07.pdf",
+  "RAC-08": "files/papers/RAC-08.pdf",
+  "RAC-09": "files/papers/RAC-09.pdf",
+  "RLT-01": "files/papers/RLT-01.pdf",
+  "RLT-02": "files/papers/RLT-02.pdf",
+  "RLT-03": "files/papers/RLT-03.pdf",
+  "RLT-04": "files/papers/RLT-04.pdf",
+  "RLT-05": "files/papers/RLT-05.pdf",
+  "RLT-06": "files/papers/RLT-06.pdf",
+  "RLT-07": "files/papers/RLT-07.pdf",
+  "RLT-08": "files/papers/RLT-08.pdf",
+  "RLT-09": "files/papers/RLT-09.pdf",
+  "RLT-10": "files/papers/RLT-10.pdf",
+  "RLT-11": "files/papers/RLT-11.pdf",
+  "RLT-12": "files/papers/RLT-12.pdf",
+  "RLT-13": "files/papers/RLT-13.pdf",
+  "RLT-14": "files/papers/RLT-14.pdf",
+  "SSE-01": "files/papers/SSE-01.pdf",
+  "SSE-02": "files/papers/SSE-02.pdf",
+  "SSE-03": "files/papers/SSE-03.pdf",
+  "SSE-04": "files/papers/SSE-04.pdf",
+  "SSE-05": "files/papers/SSE-05.pdf",
+  "SSE-06": "files/papers/SSE-06.pdf",
+  "SSE-07": "files/papers/SSE-07.pdf",
+  "SSE-08": "files/papers/SSE-08.pdf",
+  "SSE-09": "files/papers/SSE-09.pdf",
+  "SSE-10": "files/papers/SSE-10.pdf",
+  "SSE-11": "files/papers/SSE-11.pdf",
+  "SSE-12": "files/papers/SSE-12.pdf",
+  "SSE-13": "files/papers/SSE-13.pdf",
+  "SSE-14": "files/papers/SSE-14.pdf",
+  "SSE-15": "files/papers/SSE-15.pdf",
+  "SSE-16": "files/papers/SSE-16.pdf",
+  "SSE-17": "files/papers/SSE-17.pdf",
+  "SSE-18": "files/papers/SSE-18.pdf",
+  "SSE-19": "files/papers/SSE-19.pdf",
+  "SSE-20": "files/papers/SSE-20.pdf",
+  "SSE-21": "files/papers/SSE-21.pdf",
+  "SSE-22": "files/papers/SSE-22.pdf",
+  "SSE-23": "files/papers/SSE-23.pdf",
+  "SSE-24": "files/papers/SSE-24.pdf",
+  "SSE-25": "files/papers/SSE-25.pdf",
+  "SSE-26": "files/papers/SSE-26.pdf",
+  "SSE-27": "files/papers/SSE-27.pdf",
+  "SSE-28": "files/papers/SSE-28.pdf"
+ }
+}
